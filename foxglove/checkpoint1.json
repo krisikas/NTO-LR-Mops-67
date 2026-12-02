@@ -1,0 +1,284 @@
+{
+  "layout": "Tab!checkpoint",
+  "configById": {
+    "Image!checkpointoverlay": {
+      "foxglovePanelTitle": "Фронтальная камера · контур и изоляторы",
+      "imageMode": {
+        "imageTopic": "/nto/checkpoint1/debug/overlay"
+      },
+      "transforms": {},
+      "topics": {},
+      "scene": {}
+    },
+    "Image!checkpointoverlaydetail": {
+      "foxglovePanelTitle": "Привязка изоляторов к кадру",
+      "imageMode": {
+        "imageTopic": "/nto/checkpoint1/debug/overlay"
+      },
+      "transforms": {},
+      "topics": {},
+      "scene": {}
+    },
+    "Image!checkpointmasks": {
+      "foxglovePanelTitle": "Маски HSV · оценки и пороги",
+      "imageMode": {
+        "imageTopic": "/nto/checkpoint1/debug/masks"
+      },
+      "transforms": {},
+      "topics": {},
+      "scene": {}
+    },
+    "Image!checkpointfront": {
+      "foxglovePanelTitle": "Фронтальная камера · исходный кадр",
+      "imageMode": {
+        "imageTopic": "/front_camera/camera/image_raw"
+      },
+      "transforms": {},
+      "topics": {},
+      "scene": {}
+    },
+    "Image!checkpointdown": {
+      "foxglovePanelTitle": "Нижняя камера · ArUco",
+      "imageMode": {
+        "imageTopic": "/main_camera/cam_feature/output/aruco/debug"
+      },
+      "transforms": {},
+      "topics": {},
+      "scene": {}
+    },
+    "3D!checkpointscene": {
+      "foxglovePanelTitle": "aruco_map · план и трек по ArUco",
+      "followTf": "aruco_map",
+      "followMode": "follow-pose",
+      "cameraState": {
+        "perspective": false,
+        "distance": 16,
+        "phi": 0,
+        "thetaOffset": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOffset": [
+          3.8,
+          4.3,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovy": 45,
+        "near": 0.01,
+        "far": 200
+      },
+      "scene": {
+        "transforms": {
+          "showLabel": false,
+          "axisScale": 0.35
+        }
+      },
+      "transforms": {
+        "frame:base_link": {
+          "visible": false
+        },
+        "frame:front_camera_link": {
+          "visible": false
+        }
+      },
+      "topics": {
+        "/nto/checkpoint1/debug/scene": {
+          "visible": true
+        },
+        "/tf": {
+          "visible": false
+        },
+        "/tf_static": {
+          "visible": false
+        }
+      },
+      "layers": {
+        "nto-checkpoint-grid": {
+          "instanceId": "nto-checkpoint-grid",
+          "layerId": "foxglove.Grid",
+          "label": "Сетка 1 м",
+          "visible": true,
+          "frameLocked": true,
+          "frameId": "aruco_map",
+          "size": 14,
+          "divisions": 14,
+          "lineWidth": 1,
+          "color": "#40515d",
+          "position": [
+            6.5,
+            6.5,
+            -0.03
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "order": 1
+        }
+      }
+    },
+    "RawMessages!checkpointresults": {
+      "foxglovePanelTitle": "/insulators · итог обследования",
+      "topicPath": "/insulators",
+      "fontSize": 13,
+      "diffEnabled": false
+    },
+    "RawMessages!checkpointstatus": {
+      "foxglovePanelTitle": "Статус CV · TF, PnP и оценки цвета",
+      "topicPath": "/nto/checkpoint1/debug/status",
+      "fontSize": 13,
+      "diffEnabled": false
+    },
+    "RawMessages!checkpointphase": {
+      "foxglovePanelTitle": "Текущий этап полёта",
+      "topicPath": "/nto/checkpoint1/phase",
+      "fontSize": 13,
+      "diffEnabled": false
+    },
+    "Plot!checkpointpnp": {
+      "foxglovePanelTitle": "PnP · ошибка репроекции",
+      "paths": [
+        {
+          "value": "/nto/checkpoint1/debug/metrics.data[0]",
+          "label": "Ошибка, px",
+          "enabled": true,
+          "color": "#60c7fd",
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        }
+      ],
+      "xAxisVal": "timestamp",
+      "isSynced": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "minYValue": "0",
+      "maxYValue": ""
+    },
+    "Plot!checkpointtiming": {
+      "foxglovePanelTitle": "Синхронизация камеры и позы ArUco",
+      "paths": [
+        {
+          "value": "/nto/checkpoint1/debug/metrics.data[1]",
+          "label": "Разница, мс",
+          "enabled": true,
+          "color": "#ffc45b",
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        }
+      ],
+      "xAxisVal": "timestamp",
+      "isSynced": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "minYValue": "0",
+      "maxYValue": ""
+    },
+    "Plot!checkpointcount": {
+      "foxglovePanelTitle": "Подтверждённые изоляторы",
+      "paths": [
+        {
+          "value": "/nto/checkpoint1/debug/metrics.data[2]",
+          "label": "Записей",
+          "enabled": true,
+          "color": "#67dfaa",
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        }
+      ],
+      "xAxisVal": "timestamp",
+      "isSynced": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "minYValue": "0",
+      "maxYValue": "4.2"
+    },
+    "Tab!checkpoint": {
+      "foxglovePanelTitle": "NTO · Чекпоинт 1",
+      "activeTabIdx": 0,
+      "tabs": [
+        {
+          "title": "Обзор",
+          "layout": {
+            "direction": "row",
+            "first": "Image!checkpointoverlay",
+            "second": {
+              "direction": "column",
+              "first": "3D!checkpointscene",
+              "second": "RawMessages!checkpointresults",
+              "splitPercentage": 62
+            },
+            "splitPercentage": 57
+          }
+        },
+        {
+          "title": "Маски и камеры",
+          "layout": {
+            "direction": "row",
+            "first": {
+              "direction": "column",
+              "first": "Image!checkpointmasks",
+              "second": "Image!checkpointoverlaydetail",
+              "splitPercentage": 52
+            },
+            "second": {
+              "direction": "column",
+              "first": "Image!checkpointfront",
+              "second": "Image!checkpointdown",
+              "splitPercentage": 51
+            },
+            "splitPercentage": 61
+          }
+        },
+        {
+          "title": "Диагностика",
+          "layout": {
+            "direction": "row",
+            "first": {
+              "direction": "column",
+              "first": "Plot!checkpointpnp",
+              "second": {
+                "direction": "column",
+                "first": "Plot!checkpointtiming",
+                "second": "Plot!checkpointcount",
+                "splitPercentage": 53
+              },
+              "splitPercentage": 34
+            },
+            "second": {
+              "direction": "column",
+              "first": "RawMessages!checkpointstatus",
+              "second": "RawMessages!checkpointphase",
+              "splitPercentage": 78
+            },
+            "splitPercentage": 61
+          }
+        }
+      ]
+    }
+  },
+  "globalVariables": {},
+  "userNodes": {},
+  "linkedGlobalVariables": [],
+  "playbackConfig": {
+    "speed": 1,
+    "messageOrder": "receiveTime"
+  }
+}

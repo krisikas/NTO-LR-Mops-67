@@ -1,0 +1,35 @@
+# Node and package build artifacts
+build/
+install/
+log/
+install.log
+ament_cmake_*/*
+
+# Python bytecode
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+*.so
+
+# ROS2 environment files
+roslaunch/*.xml
+generated_msgs/
+rosidl_typesupport_cpp/ament_cmake_export_type_support_includes.cmake
+rosidl_typesupport_cpp/ament_cmake_export_type_support_libraries.cmake
+rosidl_typesupport_introspection_cpp/ament_cmake_export_type_support_includes.cmake
+rosidl_typesupport_introspection_cpp/ament_cmake_export_type_support_libraries.cmake
+
+# Generated code and intermediate files
+*_msg.cpp
+*_msg.hpp
+*_msg.h
+*.pyc
+*.pyo
+*.exe
+*.dll
+*.dylib
+
+# OS generated files
+.DS_Store
+Thumbs.db
