@@ -1,31 +1,27 @@
 # Карта проекта
 
-[Условие и баллы](../task.md) · [Запуск и записи](HANDOFF.md) · [Критерии чекпоинта](checkpoint-1.md)
+[Условие и баллы](../task.md) · [Окружение и VM](HANDOFF.md) · [Спецификация чекпоинта 1](checkpoint-1.md)
 
-## Где что находится
+## Структура каталогов
 
 | Файл или каталог | Роль |
 | --- | --- |
-| [`worlds/nto_world.sdf`](../worlds/nto_world.sdf) | NTO World с полем ArUco и экземпляром опоры `tower_01`. |
-| [`models/nto_tower/`](../models/nto_tower/) | Модель Gazebo, описание SDF, `model.config` и OBJ-меши керамики, крепежа и лицевой поверхности синей таблички. |
-| [`scripts/generate_tower.py`](../scripts/generate_tower.py) | Источник геометрии опоры. `build_tower(colors)` принимает цвета четырёх позиций. Фреймы `wire_attachment_1`–`wire_attachment_4` задают нижние точки подвесов. |
-| [`models/nto_aruco/`](../models/nto_aruco/) и [`config/nto_aruco.yaml`](../config/nto_aruco.yaml) | Текстура Gazebo и карта навигации Clover2. Их вместе создаёт [`expand_aruco_map.py`](../scripts/expand_aruco_map.py). |
-| [`run-simulation.sh`](../scripts/run-simulation.sh) и [`nto_world_bridge.yaml`](../config/nto_world_bridge.yaml) | Запуск мира и камер, настройка ArUco map server и мост Gazebo → ROS. |
-| [`run-checkpoint1.sh`](../scripts/run-checkpoint1.sh) и [`fly_checkpoint1.py`](../scripts/fly_checkpoint1.py) | Запуск ROS-ноды и MCAP, команды полёта, обозначение ракурсов, возврат и посадка. |
-| [`inspect_checkpoint1.py`](../scripts/inspect_checkpoint1.py) и [`tower_vision.py`](../scripts/tower_vision.py) | Сведение кадров, калибровки, ArUco-позы и TF. Обнаружение синей таблички, оценка позы, классификация цветов изоляторов и агрегация результата. |
-| [`checkpoint1_debug.py`](../scripts/checkpoint1_debug.py) и [раскладка Foxglove](../foxglove/checkpoint1.json) | Диагностическая картинка, маски, маршрут, траектория, метрики синхронизации и причины ожидания. |
-| [`replay_checkpoint1.py`](../scripts/replay_checkpoint1.py) | Повторное вычисление распознавания из кадров и TF в MCAP. |
-| [`scripts/base_tests/`](../scripts/base_tests/) и [`check_camera.py`](../scripts/check_camera.py) | Ручная проверка взлёта, навигации и камер. |
+| [`scripts/setup_simulator.sh`](../scripts/setup_simulator.sh) | Настройка симулятора: проверка пакетов Clover2, расширение карты ArUco и сборка моделей. |
+| [`scripts/source-clover2.sh`](../scripts/source-clover2.sh) | Подключение окружения ROS 2 Jazzy и рабочего пространства Clover2. |
+| [`scripts/expand_aruco_map.py`](../scripts/expand_aruco_map.py) | Генерация текстуры [`models/nto_aruco/aruco_grid.png`](../models/nto_aruco/aruco_grid.png) и карты [`config/nto_aruco.yaml`](../config/nto_aruco.yaml) на 196 маркеров (14 × 14). |
+| [`scripts/generate_tower.py`](../scripts/generate_tower.py) | Генератор модели опоры `nto_tower`, мешей (`ceramic.obj`, `eye.obj`, `bolt.obj`, `plate_face.obj`) и фреймов `wire_attachment_1`–`wire_attachment_4`. |
+| [`scripts/generate_world.py`](../scripts/generate_world.py) | Генератор случайного мира ЛЭП (3 опоры, 12 изоляторов, 8 проводов) в [`worlds/nto_world.sdf`](../worlds/nto_world.sdf) и эталона в `config/world_ground_truth.json`. |
+| [`scripts/run-simulation.sh`](../scripts/run-simulation.sh) | Запуск Gazebo с миром `nto_world`, двумя камерами, мостом [`config/nto_world_bridge.yaml`](../config/nto_world_bridge.yaml) и Foxglove Bridge. |
+| [`scripts/run-test-mission.sh`](../scripts/run-test-mission.sh) | Запуск базовых тестовых миссий ([`base_tests/takeoff.py`](../scripts/base_tests/takeoff.py), [`base_tests/square.py`](../scripts/base_tests/square.py), [`check_camera.py`](../scripts/check_camera.py)). |
+| [`models/nto_tower/`](../models/nto_tower/) | Модель опоры для Gazebo (`model.sdf`, `model.config`, OBJ-меши). |
+| [`models/nto_aruco/`](../models/nto_aruco/) | Текстура поля ArUco-маркеров `13.6 × 13.6` м. |
+| [`legacy_checkpoint1/`](../legacy_checkpoint1/) | Временно вынесенный код обследования одной опоры (чекпоинт 1). |
 
-## Поток данных
+## Координаты и топики
 
-1. Нижняя камера публикует кадры и калибровку в `/main_camera/camera/{image_raw,camera_info}`. Штатные узлы Clover2 используют карту и публикуют позу `/aruco_tracker/pose`. В текущем запуске `aruco_map` является единичным TF-алиасом фрейма `map` Clover2.
-2. Фронтальная камера публикует `/front_camera/camera/{image_raw,camera_info}`. Нода сопоставляет кадр с калибровкой и TF на момент съёмки. Положение камеры вычисляется через прямую позу ArUco и её крепление относительно `base_link`.
-3. Скрипт полёта сообщает ракурс в `/nto/checkpoint1/view`. По контуру синей таблички, калибровке и геометрии опоры определяются положение и ориентация. Номера заднего вида сохраняются по ориентации, найденной при осмотре спереди. Эталонное положение используется только для проверки результата.
-4. Результат публикуется в `/insulators` в виде JSON в `std_msgs/msg/String` с QoS `transient_local`. Координаты — центр основания в метрах в `aruco_map`. Ключ результата — `(tower_id, number)`. Точный состав полей и диагностические топики приведены в [описании чекпоинта](checkpoint-1.md#реализация-и-запись).
-
-## Какие допущения сделаны для первой сцены
-
-- Карта содержит 196 маркеров. Физические координаты Gazebo и координаты отчёта ArUco имеют разное начало. Например, опора в Gazebo размещена в `(-6.8, -6.8)` м, а её эталонная позиция в `aruco_map` — `(6.60, 6.60)` м.
-- В локальных координатах опоры начало находится на основании, лицевая сторона направлена по `−Y`, траверсы идут вдоль `X`. Номер 1 — верхний правый на виде со стороны синей таблички, затем номера идут против часовой стрелки.
-- Координаты точек облёта заданы заранее, а распознаватель присваивает опоре фиксированный идентификатор `tower_01`. Полная задача потребует генератора трёх опор и восьми проводов, независимого эталона, полёта вдоль линии, привязки наблюдений к разным опорам и веб-приложения. Foxglove используется для диагностики чекпоинта. [Полное условие](../task.md)
+1. **Нижняя камера** публикует в `/main_camera/camera/{image_raw,camera_info}`. Узлы Clover2 используют карту `config/nto_aruco.yaml` и публикуют позу `/aruco_tracker/pose` в `map` (`aruco_map`).
+2. **Фронтальная камера** публикует в `/front_camera/camera/{image_raw,camera_info}`.
+3. **Связь систем координат**: плоскость `aruco_plane` в Gazebo занимает `[-13.6, 0.0] × [-13.6, 0.0]` м, а маркеры `0..13` в `aruco_map` соответствуют преобразованию `x_aruco = -x_gz - 0.2`, `y_aruco = -y_gz - 0.2`.
+4. **Локальная система опоры**: начало в центре основания, лицевая сторона (синяя табличка) направлена по `−Y`, траверсы идут вдоль `X`. Номера изоляторов: `1` — верхний правый при взгляде на табличку, далее против часовой стрелки (`2`, `3`, `4`).
+5. **Контракт `/insulators`**: JSON в `std_msgs/msg/String`, ключ обновления — `(tower_id, number)`.
+6. **Эталонные данные** (`config/world_ground_truth.json`) используются только для проверки точности и отображения схемы проводов, но не как вход для ROS-ноды распознавания.

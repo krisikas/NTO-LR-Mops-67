@@ -3,6 +3,7 @@ set -e
 
 scripts_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 source "$scripts_dir/source-clover2.sh"
+export FASTDDS_BUILTIN_TRANSPORTS="${FASTDDS_BUILTIN_TRANSPORTS:-UDPv4}"
 
 world_args=(
     world:=nto_world
@@ -40,9 +41,20 @@ from tempfile import NamedTemporaryFile
 
 import yaml
 
+class LaunchParamsDumper(yaml.SafeDumper):
+    pass
+
+
+def represent_string(dumper, value):
+    # ROS launch processes backslash escapes before parsing the parameter YAML.
+    style = "|" if "\n" in value else None
+    return dumper.represent_scalar("tag:yaml.org,2002:str", value, style=style)
+
+
+LaunchParamsDumper.add_representer(str, represent_string)
 params = yaml.safe_load(Path(argv[1]).read_text())
 params.setdefault("/map_server", {}).setdefault("ros__parameters", {})["map"] = argv[2]
-contents = yaml.safe_dump(params, sort_keys=False)
+contents = yaml.dump(params, Dumper=LaunchParamsDumper, sort_keys=False)
 cache = Path(environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "nto_lr"
 cache.mkdir(parents=True, exist_ok=True)
 target = cache / (sha256(contents.encode()).hexdigest() + ".yaml")

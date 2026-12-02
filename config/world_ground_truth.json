@@ -1,0 +1,316 @@
+{
+  "frame_id": "aruco_map",
+  "seed": 42,
+  "towers": [
+    {
+      "tower_id": "tower_01",
+      "base_center_aruco": {
+        "x": 3.752,
+        "y": 6.7052
+      },
+      "base_center_gazebo": {
+        "x": -3.952,
+        "y": -6.9052,
+        "z": 0.005
+      },
+      "yaw_aruco_rad": 1.537193,
+      "yaw_gazebo_rad": -1.604399,
+      "front_normal_aruco": {
+        "x": 0.9994,
+        "y": -0.0336
+      },
+      "insulators": [
+        {
+          "number": 1,
+          "color": "black",
+          "state": "Исправен",
+          "wire_attachment_aruco": {
+            "x": 3.7721,
+            "y": 7.3048,
+            "z": 0.99
+          }
+        },
+        {
+          "number": 2,
+          "color": "brown",
+          "state": "Износ",
+          "wire_attachment_aruco": {
+            "x": 3.7318,
+            "y": 6.1055,
+            "z": 0.99
+          }
+        },
+        {
+          "number": 3,
+          "color": "red",
+          "state": "Дефект",
+          "wire_attachment_aruco": {
+            "x": 3.7318,
+            "y": 6.1055,
+            "z": 0.69
+          }
+        },
+        {
+          "number": 4,
+          "color": "brown",
+          "state": "Износ",
+          "wire_attachment_aruco": {
+            "x": 3.7721,
+            "y": 7.3048,
+            "z": 0.69
+          }
+        }
+      ]
+    },
+    {
+      "tower_id": "tower_02",
+      "base_center_aruco": {
+        "x": 5.401,
+        "y": 6.6497
+      },
+      "base_center_gazebo": {
+        "x": -5.601,
+        "y": -6.8497,
+        "z": 0.005
+      },
+      "yaw_aruco_rad": 1.758018,
+      "yaw_gazebo_rad": -1.383575,
+      "front_normal_aruco": {
+        "x": 0.9825,
+        "y": 0.1861
+      },
+      "insulators": [
+        {
+          "number": 1,
+          "color": "black",
+          "state": "Исправен",
+          "wire_attachment_aruco": {
+            "x": 5.2893,
+            "y": 7.2392,
+            "z": 0.99
+          }
+        },
+        {
+          "number": 2,
+          "color": "black",
+          "state": "Исправен",
+          "wire_attachment_aruco": {
+            "x": 5.5127,
+            "y": 6.0602,
+            "z": 0.99
+          }
+        },
+        {
+          "number": 3,
+          "color": "red",
+          "state": "Дефект",
+          "wire_attachment_aruco": {
+            "x": 5.5127,
+            "y": 6.0602,
+            "z": 0.69
+          }
+        },
+        {
+          "number": 4,
+          "color": "brown",
+          "state": "Износ",
+          "wire_attachment_aruco": {
+            "x": 5.2893,
+            "y": 7.2392,
+            "z": 0.69
+          }
+        }
+      ]
+    },
+    {
+      "tower_id": "tower_03",
+      "base_center_aruco": {
+        "x": 10.768,
+        "y": 8.0343
+      },
+      "base_center_gazebo": {
+        "x": -10.968,
+        "y": -8.2343,
+        "z": 0.005
+      },
+      "yaw_aruco_rad": 1.823265,
+      "yaw_gazebo_rad": -1.318327,
+      "front_normal_aruco": {
+        "x": 0.9683,
+        "y": 0.2498
+      },
+      "insulators": [
+        {
+          "number": 1,
+          "color": "brown",
+          "state": "Износ",
+          "wire_attachment_aruco": {
+            "x": 10.6181,
+            "y": 8.6153,
+            "z": 0.99
+          }
+        },
+        {
+          "number": 2,
+          "color": "brown",
+          "state": "Износ",
+          "wire_attachment_aruco": {
+            "x": 10.9179,
+            "y": 7.4533,
+            "z": 0.99
+          }
+        },
+        {
+          "number": 3,
+          "color": "black",
+          "state": "Исправен",
+          "wire_attachment_aruco": {
+            "x": 10.9179,
+            "y": 7.4533,
+            "z": 0.69
+          }
+        },
+        {
+          "number": 4,
+          "color": "black",
+          "state": "Исправен",
+          "wire_attachment_aruco": {
+            "x": 10.6181,
+            "y": 8.6153,
+            "z": 0.69
+          }
+        }
+      ]
+    }
+  ],
+  "wires": [
+    {
+      "span": 1,
+      "number": 1,
+      "from_tower": "tower_01",
+      "to_tower": "tower_02",
+      "from_aruco": {
+        "x": 3.7721,
+        "y": 7.3048,
+        "z": 0.99
+      },
+      "to_aruco": {
+        "x": 5.2893,
+        "y": 7.2392,
+        "z": 0.99
+      }
+    },
+    {
+      "span": 1,
+      "number": 2,
+      "from_tower": "tower_01",
+      "to_tower": "tower_02",
+      "from_aruco": {
+        "x": 3.7318,
+        "y": 6.1055,
+        "z": 0.99
+      },
+      "to_aruco": {
+        "x": 5.5127,
+        "y": 6.0602,
+        "z": 0.99
+      }
+    },
+    {
+      "span": 1,
+      "number": 3,
+      "from_tower": "tower_01",
+      "to_tower": "tower_02",
+      "from_aruco": {
+        "x": 3.7318,
+        "y": 6.1055,
+        "z": 0.69
+      },
+      "to_aruco": {
+        "x": 5.5127,
+        "y": 6.0602,
+        "z": 0.69
+      }
+    },
+    {
+      "span": 1,
+      "number": 4,
+      "from_tower": "tower_01",
+      "to_tower": "tower_02",
+      "from_aruco": {
+        "x": 3.7721,
+        "y": 7.3048,
+        "z": 0.69
+      },
+      "to_aruco": {
+        "x": 5.2893,
+        "y": 7.2392,
+        "z": 0.69
+      }
+    },
+    {
+      "span": 2,
+      "number": 1,
+      "from_tower": "tower_02",
+      "to_tower": "tower_03",
+      "from_aruco": {
+        "x": 5.2893,
+        "y": 7.2392,
+        "z": 0.99
+      },
+      "to_aruco": {
+        "x": 10.6181,
+        "y": 8.6153,
+        "z": 0.99
+      }
+    },
+    {
+      "span": 2,
+      "number": 2,
+      "from_tower": "tower_02",
+      "to_tower": "tower_03",
+      "from_aruco": {
+        "x": 5.5127,
+        "y": 6.0602,
+        "z": 0.99
+      },
+      "to_aruco": {
+        "x": 10.9179,
+        "y": 7.4533,
+        "z": 0.99
+      }
+    },
+    {
+      "span": 2,
+      "number": 3,
+      "from_tower": "tower_02",
+      "to_tower": "tower_03",
+      "from_aruco": {
+        "x": 5.5127,
+        "y": 6.0602,
+        "z": 0.69
+      },
+      "to_aruco": {
+        "x": 10.9179,
+        "y": 7.4533,
+        "z": 0.69
+      }
+    },
+    {
+      "span": 2,
+      "number": 4,
+      "from_tower": "tower_02",
+      "to_tower": "tower_03",
+      "from_aruco": {
+        "x": 5.2893,
+        "y": 7.2392,
+        "z": 0.69
+      },
+      "to_aruco": {
+        "x": 10.6181,
+        "y": 8.6153,
+        "z": 0.69
+      }
+    }
+  ]
+}
