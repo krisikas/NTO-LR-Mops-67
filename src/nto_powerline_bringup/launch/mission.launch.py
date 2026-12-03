@@ -16,7 +16,7 @@ def generate_launch_description():
     project_dir_arg = DeclareLaunchArgument(
         "project_dir",
         default_value=os.getcwd(),
-        description="Path to NTO-Mops-67 repository root",
+        description="Path to NTO-LR-Mops-67 repository root",
     )
     work_dir_arg = DeclareLaunchArgument(
         "work_dir",

@@ -1,4 +1,4 @@
-# NTO-Mops-67 — Мониторинг ЛЭП (НТО)
+# NTO-LR-Mops-67 — Мониторинг ЛЭП (НТО)
 
 Репозиторий решения задачи [«A. Почти как на финале»](task.md) для симулятора Gazebo Harmonic + ROS 2 Jazzy + Clover2.
 
@@ -16,8 +16,8 @@
 Среда проекта: **Ubuntu 24.04**, **ROS 2 Jazzy**, **Gazebo Harmonic**, **Clover2** (в Dev Container или Linux VM).
 
 ```bash
-git clone <URL_РЕПОЗИТОРИЯ> NTO-Mops-67
-cd NTO-Mops-67
+git clone https://github.com/krisikas/NTO-LR-Mops-67.git
+cd NTO-LR-Mops-67
 ```
 
 Подробности по установке Clover2, Dev Container и UTM/VM см. в [docs/HANDOFF.md](docs/HANDOFF.md).
