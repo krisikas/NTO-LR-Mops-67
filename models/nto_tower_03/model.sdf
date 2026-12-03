@@ -57,166 +57,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="washer_1_1">
-        <pose>0.287 0.287 0.012 0 0 0</pose>
-        <geometry>
-          <cylinder>
-            <radius>0.0075</radius>
-            <length>0.003</length>
-          </cylinder>
-        </geometry>
-        <material>
-          <ambient>0.41 0.43 0.46 1</ambient>
-          <diffuse>0.41 0.43 0.46 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.32</metalness>
-              <roughness>0.61</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="anchor_1_1">
-        <pose>0.287 0.287 0.013 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.008</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="washer_1_2">
-        <pose>0.229 0.287 0.012 0 0 0</pose>
-        <geometry>
-          <cylinder>
-            <radius>0.0075</radius>
-            <length>0.003</length>
-          </cylinder>
-        </geometry>
-        <material>
-          <ambient>0.41 0.43 0.46 1</ambient>
-          <diffuse>0.41 0.43 0.46 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.32</metalness>
-              <roughness>0.61</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="anchor_1_2">
-        <pose>0.229 0.287 0.013 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.008</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="washer_1_3">
-        <pose>0.229 0.229 0.012 0 0 0</pose>
-        <geometry>
-          <cylinder>
-            <radius>0.0075</radius>
-            <length>0.003</length>
-          </cylinder>
-        </geometry>
-        <material>
-          <ambient>0.41 0.43 0.46 1</ambient>
-          <diffuse>0.41 0.43 0.46 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.32</metalness>
-              <roughness>0.61</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="anchor_1_3">
-        <pose>0.229 0.229 0.013 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.008</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="washer_1_4">
-        <pose>0.287 0.229 0.012 0 0 0</pose>
-        <geometry>
-          <cylinder>
-            <radius>0.0075</radius>
-            <length>0.003</length>
-          </cylinder>
-        </geometry>
-        <material>
-          <ambient>0.41 0.43 0.46 1</ambient>
-          <diffuse>0.41 0.43 0.46 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.32</metalness>
-              <roughness>0.61</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="anchor_1_4">
-        <pose>0.287 0.229 0.013 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.008</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="foot_stiffener_1_1">
         <pose>0.2755 0.258 0.0345 0 -0.90975316 3.1415927</pose>
         <geometry>
@@ -328,166 +168,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="washer_2_1">
-        <pose>-0.229 0.287 0.012 0 0 0</pose>
-        <geometry>
-          <cylinder>
-            <radius>0.0075</radius>
-            <length>0.003</length>
-          </cylinder>
-        </geometry>
-        <material>
-          <ambient>0.41 0.43 0.46 1</ambient>
-          <diffuse>0.41 0.43 0.46 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.32</metalness>
-              <roughness>0.61</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="anchor_2_1">
-        <pose>-0.229 0.287 0.013 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.008</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="washer_2_2">
-        <pose>-0.287 0.287 0.012 0 0 0</pose>
-        <geometry>
-          <cylinder>
-            <radius>0.0075</radius>
-            <length>0.003</length>
-          </cylinder>
-        </geometry>
-        <material>
-          <ambient>0.41 0.43 0.46 1</ambient>
-          <diffuse>0.41 0.43 0.46 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.32</metalness>
-              <roughness>0.61</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="anchor_2_2">
-        <pose>-0.287 0.287 0.013 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.008</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="washer_2_3">
-        <pose>-0.287 0.229 0.012 0 0 0</pose>
-        <geometry>
-          <cylinder>
-            <radius>0.0075</radius>
-            <length>0.003</length>
-          </cylinder>
-        </geometry>
-        <material>
-          <ambient>0.41 0.43 0.46 1</ambient>
-          <diffuse>0.41 0.43 0.46 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.32</metalness>
-              <roughness>0.61</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="anchor_2_3">
-        <pose>-0.287 0.229 0.013 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.008</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="washer_2_4">
-        <pose>-0.229 0.229 0.012 0 0 0</pose>
-        <geometry>
-          <cylinder>
-            <radius>0.0075</radius>
-            <length>0.003</length>
-          </cylinder>
-        </geometry>
-        <material>
-          <ambient>0.41 0.43 0.46 1</ambient>
-          <diffuse>0.41 0.43 0.46 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.32</metalness>
-              <roughness>0.61</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="anchor_2_4">
-        <pose>-0.229 0.229 0.013 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.008</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="foot_stiffener_2_1">
         <pose>-0.2755 0.258 0.0345 0 -0.90975316 0</pose>
         <geometry>
@@ -599,166 +279,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="washer_3_1">
-        <pose>-0.229 -0.229 0.012 0 0 0</pose>
-        <geometry>
-          <cylinder>
-            <radius>0.0075</radius>
-            <length>0.003</length>
-          </cylinder>
-        </geometry>
-        <material>
-          <ambient>0.41 0.43 0.46 1</ambient>
-          <diffuse>0.41 0.43 0.46 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.32</metalness>
-              <roughness>0.61</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="anchor_3_1">
-        <pose>-0.229 -0.229 0.013 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.008</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="washer_3_2">
-        <pose>-0.287 -0.229 0.012 0 0 0</pose>
-        <geometry>
-          <cylinder>
-            <radius>0.0075</radius>
-            <length>0.003</length>
-          </cylinder>
-        </geometry>
-        <material>
-          <ambient>0.41 0.43 0.46 1</ambient>
-          <diffuse>0.41 0.43 0.46 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.32</metalness>
-              <roughness>0.61</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="anchor_3_2">
-        <pose>-0.287 -0.229 0.013 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.008</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="washer_3_3">
-        <pose>-0.287 -0.287 0.012 0 0 0</pose>
-        <geometry>
-          <cylinder>
-            <radius>0.0075</radius>
-            <length>0.003</length>
-          </cylinder>
-        </geometry>
-        <material>
-          <ambient>0.41 0.43 0.46 1</ambient>
-          <diffuse>0.41 0.43 0.46 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.32</metalness>
-              <roughness>0.61</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="anchor_3_3">
-        <pose>-0.287 -0.287 0.013 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.008</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="washer_3_4">
-        <pose>-0.229 -0.287 0.012 0 0 0</pose>
-        <geometry>
-          <cylinder>
-            <radius>0.0075</radius>
-            <length>0.003</length>
-          </cylinder>
-        </geometry>
-        <material>
-          <ambient>0.41 0.43 0.46 1</ambient>
-          <diffuse>0.41 0.43 0.46 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.32</metalness>
-              <roughness>0.61</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="anchor_3_4">
-        <pose>-0.229 -0.287 0.013 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.008</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="foot_stiffener_3_1">
         <pose>-0.2755 -0.258 0.0345 0 -0.90975316 0</pose>
         <geometry>
@@ -870,166 +390,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="washer_4_1">
-        <pose>0.287 -0.229 0.012 0 0 0</pose>
-        <geometry>
-          <cylinder>
-            <radius>0.0075</radius>
-            <length>0.003</length>
-          </cylinder>
-        </geometry>
-        <material>
-          <ambient>0.41 0.43 0.46 1</ambient>
-          <diffuse>0.41 0.43 0.46 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.32</metalness>
-              <roughness>0.61</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="anchor_4_1">
-        <pose>0.287 -0.229 0.013 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.008</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="washer_4_2">
-        <pose>0.229 -0.229 0.012 0 0 0</pose>
-        <geometry>
-          <cylinder>
-            <radius>0.0075</radius>
-            <length>0.003</length>
-          </cylinder>
-        </geometry>
-        <material>
-          <ambient>0.41 0.43 0.46 1</ambient>
-          <diffuse>0.41 0.43 0.46 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.32</metalness>
-              <roughness>0.61</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="anchor_4_2">
-        <pose>0.229 -0.229 0.013 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.008</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="washer_4_3">
-        <pose>0.229 -0.287 0.012 0 0 0</pose>
-        <geometry>
-          <cylinder>
-            <radius>0.0075</radius>
-            <length>0.003</length>
-          </cylinder>
-        </geometry>
-        <material>
-          <ambient>0.41 0.43 0.46 1</ambient>
-          <diffuse>0.41 0.43 0.46 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.32</metalness>
-              <roughness>0.61</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="anchor_4_3">
-        <pose>0.229 -0.287 0.013 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.008</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="washer_4_4">
-        <pose>0.287 -0.287 0.012 0 0 0</pose>
-        <geometry>
-          <cylinder>
-            <radius>0.0075</radius>
-            <length>0.003</length>
-          </cylinder>
-        </geometry>
-        <material>
-          <ambient>0.41 0.43 0.46 1</ambient>
-          <diffuse>0.41 0.43 0.46 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.32</metalness>
-              <roughness>0.61</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="anchor_4_4">
-        <pose>0.287 -0.287 0.013 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.008</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="foot_stiffener_4_1">
         <pose>0.2755 -0.258 0.0345 0 -0.90975316 3.1415927</pose>
         <geometry>
@@ -1114,46 +474,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_1_1_1">
-        <pose>0.25060081 0.26860081 0.075 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_1_1_2">
-        <pose>-0.25060081 0.26860081 0.075 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_1_2">
         <pose>0 0.22182621 0.32 0 -0 3.1415927</pose>
         <geometry>
@@ -1181,46 +501,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_1_2_1">
-        <pose>0.22182621 0.23982621 0.32 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_1_2_2">
-        <pose>-0.22182621 0.23982621 0.32 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_1_3">
         <pose>0 0.19128988 0.58 0 -0 3.1415927</pose>
         <geometry>
@@ -1248,46 +528,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_1_3_1">
-        <pose>0.19128988 0.20928988 0.58 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_1_3_2">
-        <pose>-0.19128988 0.20928988 0.58 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_1_4">
         <pose>0 0.16310251 0.82 0 -0 3.1415927</pose>
         <geometry>
@@ -1315,46 +555,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_1_4_1">
-        <pose>0.16310251 0.18110251 0.82 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_1_4_2">
-        <pose>-0.16310251 0.18110251 0.82 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_1_5">
         <pose>0 0.13667685 1.045 0 -0 3.1415927</pose>
         <geometry>
@@ -1382,46 +582,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_1_5_1">
-        <pose>0.13667685 0.15467685 1.045 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_1_5_2">
-        <pose>-0.13667685 0.15467685 1.045 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_1_6">
         <pose>0 0.10848948 1.285 0 -0 3.1415927</pose>
         <geometry>
@@ -1449,46 +609,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_1_6_1">
-        <pose>0.10848948 0.12648948 1.285 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_1_6_2">
-        <pose>-0.10848948 0.12648948 1.285 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_1_7">
         <pose>0 0.085 1.485 0 -0 3.1415927</pose>
         <geometry>
@@ -1516,46 +636,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_1_7_1">
-        <pose>0.085 0.1005 1.479 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_1_7_2">
-        <pose>-0.085 0.1005 1.479 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="diagonal_1_1_1">
         <pose>0.014387305 0.23921351 0.1975 0 -0.4776593 -3.0807598</pose>
         <geometry>
@@ -1811,46 +891,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_2_1_1">
-        <pose>-0.26860081 0.25060081 0.075 -0 -1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_2_1_2">
-        <pose>-0.26860081 -0.25060081 0.075 -0 -1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_2_2">
         <pose>-0.22182621 0 0.32 0 -0 -1.5707963</pose>
         <geometry>
@@ -1878,46 +918,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_2_2_1">
-        <pose>-0.23982621 0.22182621 0.32 -0 -1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_2_2_2">
-        <pose>-0.23982621 -0.22182621 0.32 -0 -1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_2_3">
         <pose>-0.19128988 0 0.58 0 -0 -1.5707963</pose>
         <geometry>
@@ -1945,46 +945,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_2_3_1">
-        <pose>-0.20928988 0.19128988 0.58 -0 -1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_2_3_2">
-        <pose>-0.20928988 -0.19128988 0.58 -0 -1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_2_4">
         <pose>-0.16310251 0 0.82 0 -0 -1.5707963</pose>
         <geometry>
@@ -2012,46 +972,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_2_4_1">
-        <pose>-0.18110251 0.16310251 0.82 -0 -1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_2_4_2">
-        <pose>-0.18110251 -0.16310251 0.82 -0 -1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_2_5">
         <pose>-0.13667685 0 1.045 0 -0 -1.5707963</pose>
         <geometry>
@@ -2079,46 +999,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_2_5_1">
-        <pose>-0.15467685 0.13667685 1.045 -0 -1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_2_5_2">
-        <pose>-0.15467685 -0.13667685 1.045 -0 -1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_2_6">
         <pose>-0.10848948 0 1.285 0 -0 -1.5707963</pose>
         <geometry>
@@ -2146,46 +1026,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_2_6_1">
-        <pose>-0.12648948 0.10848948 1.285 -0 -1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_2_6_2">
-        <pose>-0.12648948 -0.10848948 1.285 -0 -1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_2_7">
         <pose>-0.085 0 1.485 0 -0 -1.5707963</pose>
         <geometry>
@@ -2213,46 +1053,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_2_7_1">
-        <pose>-0.1005 0.085 1.479 -0 -1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_2_7_2">
-        <pose>-0.1005 -0.085 1.479 -0 -1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="diagonal_2_1_1">
         <pose>-0.23921351 0.014387305 0.1975 0 -0.4776593 -1.5099634</pose>
         <geometry>
@@ -2508,46 +1308,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_3_1_1">
-        <pose>-0.25060081 -0.26860081 0.075 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_3_1_2">
-        <pose>0.25060081 -0.26860081 0.075 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_3_2">
         <pose>0 -0.22182621 0.32 0 -0 0</pose>
         <geometry>
@@ -2575,46 +1335,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_3_2_1">
-        <pose>-0.22182621 -0.23982621 0.32 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_3_2_2">
-        <pose>0.22182621 -0.23982621 0.32 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_3_3">
         <pose>0 -0.19128988 0.58 0 -0 0</pose>
         <geometry>
@@ -2642,46 +1362,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_3_3_1">
-        <pose>-0.19128988 -0.20928988 0.58 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_3_3_2">
-        <pose>0.19128988 -0.20928988 0.58 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_3_4">
         <pose>0 -0.16310251 0.82 0 -0 0</pose>
         <geometry>
@@ -2709,46 +1389,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_3_4_1">
-        <pose>-0.16310251 -0.18110251 0.82 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_3_4_2">
-        <pose>0.16310251 -0.18110251 0.82 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_3_5">
         <pose>0 -0.13667685 1.045 0 -0 0</pose>
         <geometry>
@@ -2776,46 +1416,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_3_5_1">
-        <pose>-0.13667685 -0.15467685 1.045 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_3_5_2">
-        <pose>0.13667685 -0.15467685 1.045 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_3_6">
         <pose>0 -0.10848948 1.285 0 -0 0</pose>
         <geometry>
@@ -2843,46 +1443,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_3_6_1">
-        <pose>-0.10848948 -0.12648948 1.285 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_3_6_2">
-        <pose>0.10848948 -0.12648948 1.285 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_3_7">
         <pose>0 -0.085 1.485 0 -0 0</pose>
         <geometry>
@@ -2910,46 +1470,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_3_7_1">
-        <pose>-0.085 -0.1005 1.479 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_3_7_2">
-        <pose>0.085 -0.1005 1.479 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="diagonal_3_1_1">
         <pose>-0.014387305 -0.23921351 0.1975 0 -0.4776593 0.060832901</pose>
         <geometry>
@@ -3205,46 +1725,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_4_1_1">
-        <pose>0.26860081 -0.25060081 0.075 -0 1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_4_1_2">
-        <pose>0.26860081 0.25060081 0.075 -0 1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_4_2">
         <pose>0.22182621 0 0.32 0 -0 1.5707963</pose>
         <geometry>
@@ -3272,46 +1752,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_4_2_1">
-        <pose>0.23982621 -0.22182621 0.32 -0 1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_4_2_2">
-        <pose>0.23982621 0.22182621 0.32 -0 1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_4_3">
         <pose>0.19128988 0 0.58 0 -0 1.5707963</pose>
         <geometry>
@@ -3339,46 +1779,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_4_3_1">
-        <pose>0.20928988 -0.19128988 0.58 -0 1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_4_3_2">
-        <pose>0.20928988 0.19128988 0.58 -0 1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_4_4">
         <pose>0.16310251 0 0.82 0 -0 1.5707963</pose>
         <geometry>
@@ -3406,46 +1806,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_4_4_1">
-        <pose>0.18110251 -0.16310251 0.82 -0 1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_4_4_2">
-        <pose>0.18110251 0.16310251 0.82 -0 1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_4_5">
         <pose>0.13667685 0 1.045 0 -0 1.5707963</pose>
         <geometry>
@@ -3473,46 +1833,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_4_5_1">
-        <pose>0.15467685 -0.13667685 1.045 -0 1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_4_5_2">
-        <pose>0.15467685 0.13667685 1.045 -0 1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_4_6">
         <pose>0.10848948 0 1.285 0 -0 1.5707963</pose>
         <geometry>
@@ -3540,46 +1860,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_4_6_1">
-        <pose>0.12648948 -0.10848948 1.285 -0 1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_4_6_2">
-        <pose>0.12648948 0.10848948 1.285 -0 1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="tie_4_7">
         <pose>0.085 0 1.485 0 -0 1.5707963</pose>
         <geometry>
@@ -3607,46 +1887,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="tie_bolt_4_7_1">
-        <pose>0.1005 -0.085 1.479 -0 1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="tie_bolt_4_7_2">
-        <pose>0.1005 0.085 1.479 -0 1.5707963 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0055 0.0055 0.0035</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="diagonal_4_1_1">
         <pose>0.23921351 -0.014387305 0.1975 0 -0.4776593 1.6316292</pose>
         <geometry>
@@ -3960,52 +2200,12 @@
           </pbr>
         </material>
       </visual>
-      <visual name="board_screw_1_1">
-        <pose>-0.076 -0.2422 0.537 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.005 0.005 0.0025</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="board_standoff_1_2">
         <pose>0.076 -0.21667006 0.537 0 -0 -1.5707963</pose>
         <geometry>
           <box>
             <size>0.040659878 0.012 0.013</size>
           </box>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="board_screw_1_2">
-        <pose>0.076 -0.2422 0.537 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.005 0.005 0.0025</scale>
-          </mesh>
         </geometry>
         <material>
           <ambient>0.59 0.61 0.63 1</ambient>
@@ -4057,52 +2257,12 @@
           </pbr>
         </material>
       </visual>
-      <visual name="board_screw_2_1">
-        <pose>-0.076 -0.2422 0.663 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.005 0.005 0.0025</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="board_standoff_2_2">
         <pose>0.076 -0.20927088 0.663 0 -0 -1.5707963</pose>
         <geometry>
           <box>
             <size>0.055458248 0.012 0.013</size>
           </box>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="board_screw_2_2">
-        <pose>0.076 -0.2422 0.663 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.005 0.005 0.0025</scale>
-          </mesh>
         </geometry>
         <material>
           <ambient>0.59 0.61 0.63 1</ambient>
@@ -4227,46 +2387,6 @@
           </pbr>
         </material>
       </visual>
-      <visual name="arm_1_front_top_bolt_1">
-        <pose>0.10947251 -0.14147251 1.2 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_1_front_top_bolt_2">
-        <pose>0.14747251 -0.14147251 1.2 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="arm_1_front_bottom_gusset">
         <pose>0.14820367 -0.15620367 1.032 0 0 0</pose>
         <geometry>
@@ -4282,46 +2402,6 @@
             <metal>
               <metalness>0.28</metalness>
               <roughness>0.59</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_1_front_bottom_bolt_1">
-        <pose>0.12920367 -0.16120367 1.032 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_1_front_bottom_bolt_2">
-        <pose>0.16720367 -0.16120367 1.032 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
             </metal>
           </pbr>
         </material>
@@ -4437,46 +2517,6 @@
           </pbr>
         </material>
       </visual>
-      <visual name="arm_1_rear_top_bolt_1">
-        <pose>0.10947251 0.14147251 1.2 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_1_rear_top_bolt_2">
-        <pose>0.14747251 0.14147251 1.2 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="arm_1_rear_bottom_gusset">
         <pose>0.14820367 0.15620367 1.032 0 0 0</pose>
         <geometry>
@@ -4492,46 +2532,6 @@
             <metal>
               <metalness>0.28</metalness>
               <roughness>0.59</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_1_rear_bottom_bolt_1">
-        <pose>0.12920367 0.16120367 1.032 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_1_rear_bottom_bolt_2">
-        <pose>0.16720367 0.16120367 1.032 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
             </metal>
           </pbr>
         </material>
@@ -4563,46 +2563,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="arm_1_end_bolt_front">
-        <pose>0.587 -0.031 1.2 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0058 0.0058 0.0045</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_1_end_bolt_rear">
-        <pose>0.587 0.031 1.2 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0058 0.0058 0.0045</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="arm_1_hanger_shank">
         <pose>0.6 0 1.174 0 0 0</pose>
         <geometry>
@@ -4754,46 +2714,6 @@
           </pbr>
         </material>
       </visual>
-      <visual name="arm_2_front_top_bolt_1">
-        <pose>-0.14747251 -0.14147251 1.2 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_2_front_top_bolt_2">
-        <pose>-0.10947251 -0.14147251 1.2 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="arm_2_front_bottom_gusset">
         <pose>-0.14820367 -0.15620367 1.032 0 0 0</pose>
         <geometry>
@@ -4809,46 +2729,6 @@
             <metal>
               <metalness>0.28</metalness>
               <roughness>0.59</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_2_front_bottom_bolt_1">
-        <pose>-0.16720367 -0.16120367 1.032 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_2_front_bottom_bolt_2">
-        <pose>-0.12920367 -0.16120367 1.032 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
             </metal>
           </pbr>
         </material>
@@ -4964,46 +2844,6 @@
           </pbr>
         </material>
       </visual>
-      <visual name="arm_2_rear_top_bolt_1">
-        <pose>-0.14747251 0.14147251 1.2 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_2_rear_top_bolt_2">
-        <pose>-0.10947251 0.14147251 1.2 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="arm_2_rear_bottom_gusset">
         <pose>-0.14820367 0.15620367 1.032 0 0 0</pose>
         <geometry>
@@ -5019,46 +2859,6 @@
             <metal>
               <metalness>0.28</metalness>
               <roughness>0.59</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_2_rear_bottom_bolt_1">
-        <pose>-0.16720367 0.16120367 1.032 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_2_rear_bottom_bolt_2">
-        <pose>-0.12920367 0.16120367 1.032 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
             </metal>
           </pbr>
         </material>
@@ -5090,46 +2890,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="arm_2_end_bolt_front">
-        <pose>-0.587 -0.031 1.2 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0058 0.0058 0.0045</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_2_end_bolt_rear">
-        <pose>-0.587 0.031 1.2 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0058 0.0058 0.0045</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="arm_2_hanger_shank">
         <pose>-0.6 0 1.174 0 0 0</pose>
         <geometry>
@@ -5281,46 +3041,6 @@
           </pbr>
         </material>
       </visual>
-      <visual name="arm_3_front_top_bolt_1">
-        <pose>-0.18270672 -0.17670672 0.9 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_3_front_top_bolt_2">
-        <pose>-0.14470672 -0.17670672 0.9 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="arm_3_front_bottom_gusset">
         <pose>-0.18343788 -0.19143788 0.732 0 0 0</pose>
         <geometry>
@@ -5336,46 +3056,6 @@
             <metal>
               <metalness>0.28</metalness>
               <roughness>0.59</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_3_front_bottom_bolt_1">
-        <pose>-0.20243788 -0.19643788 0.732 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_3_front_bottom_bolt_2">
-        <pose>-0.16443788 -0.19643788 0.732 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
             </metal>
           </pbr>
         </material>
@@ -5491,46 +3171,6 @@
           </pbr>
         </material>
       </visual>
-      <visual name="arm_3_rear_top_bolt_1">
-        <pose>-0.18270672 0.17670672 0.9 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_3_rear_top_bolt_2">
-        <pose>-0.14470672 0.17670672 0.9 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="arm_3_rear_bottom_gusset">
         <pose>-0.18343788 0.19143788 0.732 0 0 0</pose>
         <geometry>
@@ -5546,46 +3186,6 @@
             <metal>
               <metalness>0.28</metalness>
               <roughness>0.59</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_3_rear_bottom_bolt_1">
-        <pose>-0.20243788 0.19643788 0.732 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_3_rear_bottom_bolt_2">
-        <pose>-0.16443788 0.19643788 0.732 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
             </metal>
           </pbr>
         </material>
@@ -5617,46 +3217,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="arm_3_end_bolt_front">
-        <pose>-0.587 -0.031 0.9 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0058 0.0058 0.0045</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_3_end_bolt_rear">
-        <pose>-0.587 0.031 0.9 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0058 0.0058 0.0045</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="arm_3_hanger_shank">
         <pose>-0.6 0 0.874 0 0 0</pose>
         <geometry>
@@ -5808,46 +3368,6 @@
           </pbr>
         </material>
       </visual>
-      <visual name="arm_4_front_top_bolt_1">
-        <pose>0.14470672 -0.17670672 0.9 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_4_front_top_bolt_2">
-        <pose>0.18270672 -0.17670672 0.9 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="arm_4_front_bottom_gusset">
         <pose>0.18343788 -0.19143788 0.732 0 0 0</pose>
         <geometry>
@@ -5863,46 +3383,6 @@
             <metal>
               <metalness>0.28</metalness>
               <roughness>0.59</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_4_front_bottom_bolt_1">
-        <pose>0.16443788 -0.19643788 0.732 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_4_front_bottom_bolt_2">
-        <pose>0.20243788 -0.19643788 0.732 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
             </metal>
           </pbr>
         </material>
@@ -6018,46 +3498,6 @@
           </pbr>
         </material>
       </visual>
-      <visual name="arm_4_rear_top_bolt_1">
-        <pose>0.14470672 0.17670672 0.9 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_4_rear_top_bolt_2">
-        <pose>0.18270672 0.17670672 0.9 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="arm_4_rear_bottom_gusset">
         <pose>0.18343788 0.19143788 0.732 0 0 0</pose>
         <geometry>
@@ -6073,46 +3513,6 @@
             <metal>
               <metalness>0.28</metalness>
               <roughness>0.59</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_4_rear_bottom_bolt_1">
-        <pose>0.16443788 0.19643788 0.732 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_4_rear_bottom_bolt_2">
-        <pose>0.20243788 0.19643788 0.732 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.006 0.006 0.005</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
             </metal>
           </pbr>
         </material>
@@ -6144,46 +3544,6 @@
           </box>
         </geometry>
       </collision>
-      <visual name="arm_4_end_bolt_front">
-        <pose>0.587 -0.031 0.9 1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0058 0.0058 0.0045</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="arm_4_end_bolt_rear">
-        <pose>0.587 0.031 0.9 -1.5707963 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.0058 0.0058 0.0045</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="arm_4_hanger_shank">
         <pose>0.6 0 0.874 0 0 0</pose>
         <geometry>
@@ -6296,13 +3656,13 @@
           </mesh>
         </geometry>
         <material>
-          <ambient>0.28 0.104 0.043 1</ambient>
-          <diffuse>0.28 0.104 0.043 1</diffuse>
+          <ambient>0.023 0.026 0.03 1</ambient>
+          <diffuse>0.023 0.026 0.03 1</diffuse>
           <specular>0.24 0.24 0.24 1</specular>
           <pbr>
             <metal>
               <metalness>0.0</metalness>
-              <roughness>0.38</roughness>
+              <roughness>0.42</roughness>
             </metal>
           </pbr>
         </material>
@@ -6314,26 +3674,6 @@
             <radius>0.019</radius>
             <length>0.011</length>
           </cylinder>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="lower_ferrule_nut">
-        <pose>0 0 -0.134 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.018 0.018 0.008</scale>
-          </mesh>
         </geometry>
         <material>
           <ambient>0.59 0.61 0.63 1</ambient>
@@ -6491,8 +3831,8 @@
           </mesh>
         </geometry>
         <material>
-          <ambient>0.28 0.104 0.043 1</ambient>
-          <diffuse>0.28 0.104 0.043 1</diffuse>
+          <ambient>0.72 0.02 0.025 1</ambient>
+          <diffuse>0.72 0.02 0.025 1</diffuse>
           <specular>0.24 0.24 0.24 1</specular>
           <pbr>
             <metal>
@@ -6509,26 +3849,6 @@
             <radius>0.019</radius>
             <length>0.011</length>
           </cylinder>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="lower_ferrule_nut">
-        <pose>0 0 -0.134 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.018 0.018 0.008</scale>
-          </mesh>
         </geometry>
         <material>
           <ambient>0.59 0.61 0.63 1</ambient>
@@ -6717,26 +4037,6 @@
           </pbr>
         </material>
       </visual>
-      <visual name="lower_ferrule_nut">
-        <pose>0 0 -0.134 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.018 0.018 0.008</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
       <visual name="wire_clamp">
         <pose>0 0 -0.14 1.5707963 0 0</pose>
         <geometry>
@@ -6899,26 +4199,6 @@
             <radius>0.019</radius>
             <length>0.011</length>
           </cylinder>
-        </geometry>
-        <material>
-          <ambient>0.59 0.61 0.63 1</ambient>
-          <diffuse>0.59 0.61 0.63 1</diffuse>
-          <specular>0.24 0.24 0.24 1</specular>
-          <pbr>
-            <metal>
-              <metalness>0.42</metalness>
-              <roughness>0.45</roughness>
-            </metal>
-          </pbr>
-        </material>
-      </visual>
-      <visual name="lower_ferrule_nut">
-        <pose>0 0 -0.134 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://nto_tower/bolt.obj</uri>
-            <scale>0.018 0.018 0.008</scale>
-          </mesh>
         </geometry>
         <material>
           <ambient>0.59 0.61 0.63 1</ambient>

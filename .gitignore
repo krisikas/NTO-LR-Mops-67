@@ -33,3 +33,7 @@ rosidl_typesupport_introspection_cpp/ament_cmake_export_type_support_libraries.c
 # OS generated files
 .DS_Store
 Thumbs.db
+
+# Mission debug artifacts and recordings
+debug_runs/
+bags/

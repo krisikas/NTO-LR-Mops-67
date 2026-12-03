@@ -120,11 +120,6 @@ def build_frame(frame):
             (FOOT_SIZE, FOOT_SIZE, FOOT_TOP), "plate", solid=True)
         beam(frame, f"leg_{index}", (x, y, FOOT_TOP),
              leg_at(sx, sy, CAP_Z), 0.034, 0.034, "steel", solid=True)
-        for anchor, (dx, dy) in enumerate(CORNERS, 1):
-            center = (x + 0.029 * dx, y + 0.029 * dy, FOOT_TOP)
-            cylinder(frame, f"washer_{index}_{anchor}", center, 0.0075, 0.003, "brace")
-            bolt(frame, f"anchor_{index}_{anchor}", (*center[:2], FOOT_TOP + 0.001),
-                 0.006, 0.008)
         for axis, (dx, dy) in enumerate(((sx, 0), (0, sy)), 1):
             beam(frame, f"foot_stiffener_{index}_{axis}",
                  (x + dx * 0.035, y + dy * 0.035, FOOT_TOP),
@@ -135,19 +130,12 @@ def build_frame(frame):
 
     for face, (first, second) in enumerate(zip(CORNERS, CORNERS[1:] + CORNERS[:1]), 1):
         nx, ny = ((first[0] + second[0]) / 2, (first[1] + second[1]) / 2)
-        bolt_angles = (-ny * pi / 2, nx * pi / 2, 0)
         for level, z in enumerate(LEVELS, 1):
             a, b = leg_at(*first, z), leg_at(*second, z)
             crown = level == len(LEVELS)
             beam(frame, f"tie_{face}_{level}", a, b,
                  CAP_THICKNESS if crown else 0.023,
                  CAP_THICKNESS if crown else 0.024, "steel", solid=True)
-            for end, (x, y, _) in enumerate((a, b), 1):
-                head_z = z - 0.006 if crown else z
-                face_offset = 0.0155 if crown else 0.018
-                bolt(frame, f"tie_bolt_{face}_{level}_{end}",
-                     (x + nx * face_offset, y + ny * face_offset, head_z),
-                     0.0055, 0.0035, bolt_angles)
 
         for section, (lo, hi) in enumerate(zip(LEVELS, LEVELS[1:]), 1):
             for index, (a, b, inset) in enumerate(
@@ -177,8 +165,6 @@ def build_plate(frame):
             _, inner_y, _ = leg_at(-1, -1, z)
             beam(frame, f"board_standoff_{row}_{column}", (x, inner_y, z),
                  (x, front_y + 0.005, z), 0.012, 0.013, "hardware")
-            bolt(frame, f"board_screw_{row}_{column}", (x, front_y - 0.0002, z),
-                 0.005, 0.0025, (pi / 2, 0, 0))
 
 
 def build_crossarm(frame, number, side, z):
@@ -204,16 +190,9 @@ def build_crossarm(frame, number, side, z):
             x, y, height = point
             box(frame, f"{prefix}_{end}_gusset", (x + side * 0.010, y + sy * 0.018, height),
                 (0.075, 0.009, 0.064), "plate")
-            for index, offset in enumerate((-0.019, 0.019), 1):
-                bolt(frame, f"{prefix}_{end}_bolt_{index}",
-                     (x + side * 0.010 + offset, y + sy * 0.023, height),
-                     0.006, 0.005, (-sy * pi / 2, 0, 0))
 
     box(frame, f"arm_{number}_end_plate", (tip_x - side * 0.012, 0, z - 0.006),
         (0.024, 0.061, 0.041), "plate", solid=True)
-    for face, sy in (("front", -1), ("rear", 1)):
-        bolt(frame, f"arm_{number}_end_bolt_{face}", (tip_x - side * 0.013, sy * 0.031, z),
-             0.0058, 0.0045, (-sy * pi / 2, 0, 0))
     cylinder(frame, f"arm_{number}_hanger_shank", (tip_x, 0, z - 0.026),
              0.009, 0.022, "hardware")
     mesh(frame, f"arm_{number}_hanger_eye", (tip_x, 0, z - 0.041), "eye",
@@ -229,7 +208,6 @@ def build_insulator(tower, number, center, color):
     cylinder(link, "upper_ferrule_band", (0, 0, -0.014), 0.022, 0.005, "plate")
     mesh(link, "ceramic", (0, 0, 0), "ceramic", color)
     cylinder(link, "lower_ferrule", (0, 0, -0.126), 0.019, 0.011, "hardware")
-    bolt(link, "lower_ferrule_nut", (0, 0, -0.134), 0.018, 0.008)
     cylinder(link, "wire_clamp", (0, 0, -0.140), 0.010, 0.040,
              "hardware", angles=(pi / 2, 0, 0))
     for side in (-1, 1):
@@ -320,13 +298,13 @@ def build_meshes(model_dir):
             )
         )
     ceramic.append((0.018, -0.009))
-    write_revolved_mesh(model_dir / "ceramic.obj", ceramic, 48)
+    write_revolved_mesh(model_dir / "ceramic.obj", ceramic, 24)
     # The ring's major radius is 13 mm and its tube is 4.5 mm.
     eye = [
-        (0.013 + 0.0045 * cos(tau * i / 12), 0.0045 * sin(tau * i / 12))
-        for i in range(12)
+        (0.013 + 0.0045 * cos(tau * i / 8), 0.0045 * sin(tau * i / 8))
+        for i in range(8)
     ]
-    write_revolved_mesh(model_dir / "eye.obj", eye, 32, closed=True)
+    write_revolved_mesh(model_dir / "eye.obj", eye, 16, closed=True)
     write_revolved_mesh(model_dir / "bolt.obj",
                         ((0.84, 0), (1, 0.15), (1, 0.77), (0.82, 1)), 6, smooth=False)
     (model_dir / "plate_face.obj").write_text(

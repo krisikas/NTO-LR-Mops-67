@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -eo pipefail
 
 scripts_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 project_dir="$(dirname -- "$scripts_dir")"
 
 source "$scripts_dir/source-clover2.sh"
+set -u
 
 echo "[1/4] Проверка пакетов Clover2 и ROS 2..."
 ros2 pkg prefix --share clover2_gz_sim >/dev/null

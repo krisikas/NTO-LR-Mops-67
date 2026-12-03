@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Императорский надзор ЛЭП</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="curtains" aria-hidden="true"><i></i><i></i></div>
+  <div class="palace">
+    <header class="fresco">
+      <div class="hero-copy">
+        <div class="hero-ornament" aria-hidden="true"><span>❦</span> ⚜ <span>❦</span></div>
+        <h1>Императорский надзор ЛЭП</h1>
+      </div>
+      <dl class="status-ribbon">
+        <div><dt>Состояние</dt><dd id="mission-status">IDLE</dd></div>
+        <div><dt>Этап миссии</dt><dd id="mission-phase">Ожидание</dd></div>
+        <div><dt>Время полёта</dt><dd id="flight-timer">00:00</dd></div>
+        <div><dt>Опоры</dt><dd id="towers-count">0 / 3</dd></div>
+        <div><dt>Изоляторы</dt><dd id="insulators-count">0 / 12</dd></div>
+      </dl>
+    </header>
+
+    <div class="jewel-chain" aria-hidden="true"><i></i><i></i><i></i></div>
+    <main class="palace-grid">
+      <section class="frame map-panel" aria-labelledby="map-title">
+
+
+
+
+        <header class="plaque">
+          <h2 id="map-title">Карта обследования</h2>
+          <code>aruco_map</code>
+        </header>
+        <div class="map-recess">
+          <canvas id="map-canvas" width="760" height="760" aria-label="Карта опор, проводов и траектории дрона"></canvas>
+        </div>
+        <div class="legend">
+          <span><i class="gem gem-black"></i> Исправен</span>
+          <span><i class="gem gem-brown"></i> Износ</span>
+          <span><i class="gem gem-red"></i> Дефект</span>
+          <span><i class="wire-swatch"></i> Провода мира</span>
+        </div>
+      </section>
+
+      <div class="side-panels">
+        <section class="frame velvet" aria-labelledby="controls-title">
+
+
+          <header class="plaque"><h2 id="controls-title">Управление миссией</h2></header>
+          <div class="command-deck">
+            <button id="btn-start" class="command start" type="button">
+              <span class="command-icon" aria-hidden="true">▶</span>
+              <strong>Старт</strong><small>Начать облёт</small>
+            </button>
+            <button id="btn-stop" class="command stop" type="button">
+              <span class="command-icon" aria-hidden="true">■</span>
+              <strong>Стоп</strong><small>Прервать и сесть</small>
+            </button>
+            <button id="btn-kill" class="command kill" type="button">
+              <span class="command-icon" aria-hidden="true">✦</span>
+              <strong>Kill Switch</strong><small>Экстренный дизарм</small>
+            </button>
+          </div>
+          <p id="command-feedback" class="feedback" aria-live="polite">Ожидание команды</p>
+        </section>
+
+        <section class="frame camera-panel" aria-labelledby="camera-title">
+
+
+          <header class="plaque"><h2 id="camera-title">Фронтальная камера</h2></header>
+          <div class="camera-recess">
+            <img id="debug-cam-img" alt="Кадр фронтальной камеры с разметкой распознавания" />
+            <p id="cam-placeholder" class="cam-placeholder">
+              <span aria-hidden="true">✧</span>Ожидание кадров
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <section class="frame velvet registry" aria-labelledby="registry-title">
+
+
+        <header class="plaque">
+          <h2 id="registry-title">Реестр изоляторов</h2>
+          <code>/insulators</code>
+        </header>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Опора</th><th>Координаты (x, y)</th><th>№</th><th>Цвет</th><th>Состояние</th></tr>
+            </thead>
+            <tbody id="insulators-tbody">
+              <tr><td colspan="5" class="empty-row">Пока нет записей в топике /insulators</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="json-scroll-box">
+          <summary>Данные топика в JSON</summary>
+          <pre id="raw-insulators-json">{}</pre>
+        </details>
+      </section>
+    </main>
+    <div class="footer-ornament" aria-hidden="true">❦</div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

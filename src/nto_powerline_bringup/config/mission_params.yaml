@@ -1,0 +1,27 @@
+tower_inspector_node:
+  ros__parameters:
+    front_camera_topic: "/front_camera/camera"
+    aruco_pose_topic: "/aruco_tracker/pose"
+    insulators_topic: "/insulators"
+    towers_topic: "/nto/towers_detected"
+    debug_image_topic: "/nto/vision/debug_image"
+    sync_window_ms: 100.0
+    cluster_radius_m: 1.15
+    confirm_samples: 3
+    max_towers: 3
+    max_insulator_distance: 3.5
+
+mission_manager_node:
+  ros__parameters:
+    target_towers_count: 3
+    z_safe: 2.15
+    z_scan: 1.25
+    z_inspect: 1.00
+    flight_speed: 0.75
+    standoff_m: 0.95
+    inspect_hold_s: 4.0
+    save_mission_log: true
+
+web_server_node:
+  ros__parameters:
+    host: "0.0.0.0"

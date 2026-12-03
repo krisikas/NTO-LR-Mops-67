@@ -40,7 +40,13 @@ python3 scripts/generate_world.py
 python3 scripts/generate_world.py --seed 42
 ```
 
-### 4. Запуск симулятора и тестовой миссии
+### 4. Сборка ROS 2 пакетов
+
+```bash
+bash scripts/build_workspace.sh
+```
+
+### 5. Запуск симулятора и миссии
 
 В **первом терминале** запустите Gazebo с нижней и фронтальной камерами и Foxglove Bridge (`ws://127.0.0.1:8765`):
 
@@ -50,7 +56,15 @@ bash scripts/run-simulation.sh
 
 Дождитесь сообщения `Ready for takeoff!` и загрузки 196 маркеров.
 
-Во **втором терминале** запустите тестовую миссию (взлёт/посадка, полёт по квадрату или проверку камер):
+Во **втором терминале** запустите единую точку запуска миссии (`nto_powerline_bringup` — CV, планировщик полёта и веб-интерфейс на `http://127.0.0.1:8080/`):
+
+```bash
+bash scripts/run-mission.sh
+# опционально с записью MCAP:
+bash scripts/run-mission.sh record_bag:=true
+```
+
+Для базовой проверки взлёта/квадрата/камер без миссии доступен отдельный скрипт:
 
 ```bash
 bash scripts/run-test-mission.sh takeoff

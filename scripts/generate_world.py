@@ -7,6 +7,13 @@ from pathlib import Path
 import random
 from xml.etree import ElementTree as ET
 
+try:
+    import cv2
+    import numpy as np
+except ImportError:
+    cv2 = None
+    np = None
+
 from generate_tower import (
     INSULATOR_LENGTH,
     build_tower,
@@ -31,8 +38,8 @@ WIRE_ATTACHMENTS_LOCAL = (
 )
 
 WORLD_Z = 0.005
-ARUCO_MIN = 1.5
-ARUCO_MAX = 11.8
+ARUCO_MIN = 2.5
+ARUCO_MAX = 10.8
 
 
 def aruco_to_gazebo(ax, ay):
@@ -58,13 +65,14 @@ def random_insulator_colors(rng):
 
 
 def random_tower_line(rng):
-    """Generate 3 tower positions in aruco_map satisfying task constraints."""
+    """Generate 3 towers in 3 sectors along a random 0..360 deg line."""
     for _ in range(500):
-        total_length = rng.uniform(5.2, 9.8)
+        total_length = rng.uniform(5.5, 8.0)
         angle = rng.uniform(0, 2 * pi)
         ux, uy = cos(angle), sin(angle)
+        nx, ny = -uy, ux
 
-        # Keep towers inside [ARUCO_MIN, ARUCO_MAX] with margin for crossarms.
+        # Keep line inside [ARUCO_MIN, ARUCO_MAX] with margin for crossarms.
         x0 = rng.uniform(ARUCO_MIN, ARUCO_MAX)
         y0 = rng.uniform(ARUCO_MIN, ARUCO_MAX)
         x2 = x0 + total_length * ux
@@ -72,41 +80,37 @@ def random_tower_line(rng):
         if not (ARUCO_MIN <= x2 <= ARUCO_MAX and ARUCO_MIN <= y2 <= ARUCO_MAX):
             continue
 
-        # Middle tower between 1.5 m from first and 1.5 m from last.
-        t1 = rng.uniform(1.5, total_length - 1.5)
-        lateral = rng.uniform(-0.6, 0.6)
-        nx, ny = -uy, ux
+        # 3 sectors along the line: [0], [0.35L..0.65L], [L] with gentle lateral offset.
+        t1 = rng.uniform(0.35 * total_length, 0.65 * total_length)
+        lateral = rng.uniform(-0.45, 0.45)
         x1 = x0 + t1 * ux + lateral * nx
         y1 = y0 + t1 * uy + lateral * ny
         if not (ARUCO_MIN <= x1 <= ARUCO_MAX and ARUCO_MIN <= y1 <= ARUCO_MAX):
             continue
 
-        if dist((x0, y0), (x1, y1)) < 1.2 or dist((x1, y1), (x2, y2)) < 1.2:
+        if dist((x0, y0), (x1, y1)) < 1.5 or dist((x1, y1), (x2, y2)) < 1.5:
+            continue
+        if not (5.0 <= dist((x0, y0), (x2, y2)) <= 10.0):
             continue
 
-        # Front face (-Y local) points along -line_dir or +line_dir consistently.
+        # All 3 towers' front plates point strictly parallel along the line direction.
         face_sign = rng.choice((-1.0, 1.0))
+        base_yaw = wrap_angle(angle + (pi / 2 if face_sign > 0 else -pi / 2))
         points = [(x0, y0), (x1, y1), (x2, y2)]
-        yaws_aruco = []
-        for idx in range(3):
-            if idx == 0:
-                dx, dy = points[1][0] - points[0][0], points[1][1] - points[0][1]
-            elif idx == 2:
-                dx, dy = points[2][0] - points[1][0], points[2][1] - points[1][1]
-            else:
-                dx, dy = points[2][0] - points[0][0], points[2][1] - points[0][1]
-            line_theta = atan2(dy, dx)
-            # Local -Y rotated by yaw_aruco is (sin(yaw), -cos(yaw)).
-            # Align local -Y with face_sign * (cos(line_theta), sin(line_theta)):
-            yaw_aruco = wrap_angle(line_theta + (pi / 2 if face_sign > 0 else -pi / 2))
-            yaws_aruco.append(yaw_aruco)
-
-        return list(zip(points, yaws_aruco))
+        yaws_aruco = [base_yaw, base_yaw, base_yaw]
+        line_meta = {
+            "origin": (x0, y0),
+            "end": (x2, y2),
+            "angle_rad": angle,
+            "total_length": total_length,
+            "face_sign": face_sign,
+        }
+        return list(zip(points, yaws_aruco)), line_meta
 
     raise RuntimeError("Failed to sample valid 3-tower line within ArUco bounds")
 
 
-def build_wire_span(span_idx, number, start_gz, end_gz, sag=0.07, segments=8):
+def build_wire_span(span_idx, number, start_gz, end_gz, sag=0.0, segments=1):
     """Build a static Gazebo model for one sagging wire between two points."""
     model = ET.Element("model", name=f"wire_span_{span_idx}_{number}")
     element(model, "static", "true")
@@ -177,7 +181,7 @@ def generate_world(
             if name.startswith("tower_") or name.startswith("wire_span_"):
                 world.remove(child)
 
-    placements = random_tower_line(rng)
+    placements, line_meta = random_tower_line(rng)
     color_sets = random_insulator_colors(rng)
     models_dir = output_world_path.resolve().parents[1] / "models"
 
@@ -269,12 +273,117 @@ def generate_world(
     gt_data = {
         "frame_id": "aruco_map",
         "seed": actual_seed,
+        "line": {
+            "angle_deg": round(line_meta["angle_rad"] * 180.0 / pi, 2),
+            "total_length_m": round(line_meta["total_length"], 4),
+            "origin_aruco": {"x": round(line_meta["origin"][0], 4), "y": round(line_meta["origin"][1], 4)},
+            "end_aruco": {"x": round(line_meta["end"][0], 4), "y": round(line_meta["end"][1], 4)},
+        },
         "towers": towers_gt,
         "wires": wires_gt,
     }
     ground_truth_path.parent.mkdir(parents=True, exist_ok=True)
     ground_truth_path.write_text(json.dumps(gt_data, ensure_ascii=False, indent=2) + "\n")
     return gt_data
+
+
+def save_world_preview(gt_data: dict, preview_path: Path):
+    """Render a 2D map preview showing generating line, 3 sectors, towers, plates, and wires."""
+    if cv2 is None or np is None:
+        return False
+
+    size = 900
+    pad = 55
+    span = 13.6
+    img = np.full((size, size, 3), (24, 18, 16), dtype=np.uint8)
+
+    def to_px(wx, wy):
+        u = int(round(pad + (wx / span) * (size - 2 * pad)))
+        v = int(round(size - pad - (wy / span) * (size - 2 * pad)))
+        return u, v
+
+    # Grid 0..13 m
+    for m in range(14):
+        x0, y0 = to_px(m, 0)
+        x1, y1 = to_px(m, 13.6)
+        col = (110, 95, 50) if m == 0 else (48, 42, 34)
+        cv2.line(img, (x0, y0), (x1, y1), col, 1)
+        hx0, hy0 = to_px(0, m)
+        hx1, hy1 = to_px(13.6, m)
+        cv2.line(img, (hx0, hy0), (hx1, hy1), col, 1)
+        cv2.putText(img, str(m), (x0 - 6, size - pad + 20), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (170, 160, 140), 1)
+        cv2.putText(img, str(m), (pad - 26, hy0 + 4), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (170, 160, 140), 1)
+
+    # Field boundary & tower spawn zone & outer square
+    cv2.rectangle(img, to_px(0, 13.6), to_px(13.6, 0), (140, 120, 70), 2)
+    cv2.rectangle(img, to_px(0.65, 12.75), to_px(12.75, 0.65), (170, 170, 70), 1)
+    cv2.rectangle(img, to_px(ARUCO_MIN, ARUCO_MAX), to_px(ARUCO_MAX, ARUCO_MIN), (90, 130, 90), 1)
+
+    # Draw 3 sector divider lines perpendicular to generating line
+    line_info = gt_data["line"]
+    ox, oy = line_info["origin_aruco"]["x"], line_info["origin_aruco"]["y"]
+    ex, ey = line_info["end_aruco"]["x"], line_info["end_aruco"]["y"]
+    ang = line_info["angle_deg"] * pi / 180.0
+    length = line_info["total_length_m"]
+    ux, uy = cos(ang), sin(ang)
+    nx, ny = -uy, ux
+
+    for frac, label in ((0.0, "S1 start"), (0.35, "S1|S2"), (0.65, "S2|S3"), (1.0, "S3 end")):
+        cx = ox + frac * length * ux
+        cy = oy + frac * length * uy
+        p1 = to_px(cx - 1.4 * nx, cy - 1.4 * ny)
+        p2 = to_px(cx + 1.4 * nx, cy + 1.4 * ny)
+        cv2.line(img, p1, p2, (95, 95, 165), 1, cv2.LINE_AA)
+        cv2.putText(img, label, (p1[0] + 4, p1[1] - 4), cv2.FONT_HERSHEY_SIMPLEX, 0.38, (150, 150, 210), 1)
+
+    # Generating line
+    cv2.line(img, to_px(ox - 0.8 * ux, oy - 0.8 * uy), to_px(ex + 0.8 * ux, ey + 0.8 * uy), (70, 210, 255), 2, cv2.LINE_AA)
+
+    # Wires
+    for w in gt_data["wires"]:
+        f, t = w["from_aruco"], w["to_aruco"]
+        cv2.line(img, to_px(f["x"], f["y"]), to_px(t["x"], t["y"]), (60, 155, 220), 1, cv2.LINE_AA)
+
+    # Towers, blue plates & insulators
+    ins_bgr = {"black": (35, 35, 40), "brown": (35, 95, 185), "red": (45, 45, 235)}
+    for tw in gt_data["towers"]:
+        tx, ty = tw["base_center_aruco"]["x"], tw["base_center_aruco"]["y"]
+        yaw = tw["yaw_aruco_rad"]
+        cy, sy = cos(yaw), sin(yaw)
+        p_center = to_px(tx, ty)
+
+        # Crossarm bar
+        cv2.line(img, to_px(tx - 0.6 * cy, ty - 0.6 * sy), to_px(tx + 0.6 * cy, ty + 0.6 * sy), (220, 220, 220), 3)
+        cv2.circle(img, p_center, 7, (190, 210, 230), -1)
+
+        # Blue plate & normal arrow
+        fn = tw["front_normal_aruco"]
+        p_plate = to_px(tx + 0.25 * fn["x"], ty + 0.25 * fn["y"])
+        p_arrow = to_px(tx + 1.25 * fn["x"], ty + 1.25 * fn["y"])
+        cv2.arrowedLine(img, p_center, p_arrow, (255, 165, 30), 2, tipLength=0.25)
+        cv2.circle(img, p_plate, 5, (255, 95, 15), -1)
+
+        # 4 Insulator dots
+        local_offsets = {1: (0.58, -0.20), 2: (-0.58, -0.20), 3: (-0.58, 0.20), 4: (0.58, 0.20)}
+        for ins in tw["insulators"]:
+            lx, ly = local_offsets[ins["number"]]
+            ix, iy = to_px(tx + lx * cy - ly * sy, ty + lx * sy + ly * cy)
+            cv2.circle(img, (ix, iy), 6, ins_bgr[ins["color"]], -1)
+            cv2.circle(img, (ix, iy), 6, (215, 200, 160), 1)
+
+        cv2.putText(
+            img, f"{tw['tower_id']} ({tx:.2f},{ty:.2f})",
+            (p_center[0] + 10, p_center[1] - 12), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (235, 230, 205), 1, cv2.LINE_AA
+        )
+
+    header = (
+        f"seed={gt_data['seed']} | line={line_info['angle_deg']} deg, "
+        f"len={line_info['total_length_m']}m | yellow=generating line, blue=plate"
+    )
+    cv2.putText(img, header, (20, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.52, (230, 220, 190), 1, cv2.LINE_AA)
+    preview_path.parent.mkdir(parents=True, exist_ok=True)
+    cv2.imwrite(str(preview_path), img)
+    return True
 
 
 def main():
@@ -299,11 +408,20 @@ def main():
         default=project_dir / "config/world_ground_truth.json",
         help="Output path for reference world description",
     )
+    parser.add_argument(
+        "--preview",
+        type=Path,
+        default=project_dir / "config/world_preview.png",
+        help="Output path for 2D world layout preview image",
+    )
     args = parser.parse_args()
 
     gt = generate_world(args.template, args.output, args.ground_truth, seed=args.seed)
+    saved_preview = save_world_preview(gt, args.preview)
     print(f"Generated world (seed={gt['seed']}): {args.output}")
     print(f"Saved ground truth: {args.ground_truth}")
+    if saved_preview:
+        print(f"Saved world preview: {args.preview}")
     for tower in gt["towers"]:
         colors = [ins["color"] for ins in tower["insulators"]]
         c = tower["base_center_aruco"]
