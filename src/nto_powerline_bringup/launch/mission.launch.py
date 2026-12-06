@@ -52,7 +52,6 @@ def generate_launch_description():
     project_dir = LaunchConfiguration("project_dir")
     work_dir = LaunchConfiguration("work_dir")
     aruco_yaml = PathJoinSubstitution([project_dir, "config", "nto_aruco.yaml"])
-    world_sdf = PathJoinSubstitution([project_dir, "worlds", "nto_world.sdf"])
     debug_dir = PathJoinSubstitution([work_dir, "debug_runs"])
     bag_output = PathJoinSubstitution([
         work_dir, "bags", datetime.now().strftime("mission_%Y%m%d_%H%M%S")
@@ -114,7 +113,6 @@ def generate_launch_description():
                     LaunchConfiguration("web_port"), value_type=int
                 ),
                 "aruco_yaml_path": aruco_yaml,
-                "world_sdf_path": world_sdf,
             },
         ],
     )

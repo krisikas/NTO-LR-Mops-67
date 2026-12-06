@@ -33,22 +33,12 @@ def yaw_to_target(from_xy: tuple[float, float], to_xy: tuple[float, float]) -> f
 
 def build_outer_square_waypoints(z_scan: float = 1.25, lo: float = 0.65, hi: float = 12.75) -> list[Waypoint]:
     """Fly a wide outer square outside the tower zone [2.5, 10.8] looking inward."""
-    mid = (lo + hi) / 2.0
-
-    # Walk clockwise around perimeter: Left (+X), Top (-Y), Right (-X), Bottom (+Y).
     return [
-        Waypoint(lo, lo, z_scan, 0.0, "квадрат_1_старт"),
-        Waypoint(lo, mid, z_scan, 0.0, "квадрат_2_лево"),
-        Waypoint(lo, hi, z_scan, 0.0, "квадрат_3_верх_лево"),
-        Waypoint(lo, hi, z_scan, -pi / 2, "квадрат_4_поворот_верх"),
-        Waypoint(mid, hi, z_scan, -pi / 2, "квадрат_5_верх"),
-        Waypoint(hi, hi, z_scan, -pi / 2, "квадрат_6_верх_право"),
-        Waypoint(hi, hi, z_scan, pi, "квадрат_7_поворот_право"),
-        Waypoint(hi, mid, z_scan, pi, "квадрат_8_право"),
-        Waypoint(hi, lo, z_scan, pi, "квадрат_9_низ_право"),
-        Waypoint(hi, lo, z_scan, pi / 2, "квадрат_10_поворот_низ"),
-        Waypoint(mid, lo, z_scan, pi / 2, "квадрат_11_низ"),
-        Waypoint(lo, lo, z_scan, pi / 2, "квадрат_12_финиш"),
+        Waypoint(lo, lo, z_scan, 0.0, "старт"),
+        Waypoint(lo, hi, z_scan, 0.0, "верхний левый угол"),
+        Waypoint(hi, hi, z_scan, -pi / 2, "верхний правый угол"),
+        Waypoint(hi, lo, z_scan, pi, "нижний правый угол"),
+        Waypoint(lo, lo, z_scan, pi / 2, "замыкание квадрата"),
     ]
 
 
@@ -159,6 +149,8 @@ def build_tower_inspection_points(
     tower: dict,
     standoff_m: float = 1.95,
     z_inspect: float = 1.15,
+    *,
+    avoid_xy: tuple[float, float] | None = None,
 ) -> tuple[Waypoint, Waypoint]:
     """Compute front and rear inspection waypoints facing the tower center."""
     tx, ty = float(tower["x"]), float(tower["y"])
@@ -173,6 +165,138 @@ def build_tower_inspection_points(
     fx, fy = clamp_xy(tx + standoff_m * nx, ty + standoff_m * ny)
     rx, ry = clamp_xy(tx - standoff_m * nx, ty - standoff_m * ny)
 
+    if avoid_xy is not None and dist((fx, fy), avoid_xy) < 1.0:
+        # Keep the camera at the same range but shift its view around the previous tower.
+        front_options = (
+            clamp_xy(
+                tx + standoff_m * (0.8 * nx - side * 0.6 * ny),
+                ty + standoff_m * (0.8 * ny + side * 0.6 * nx),
+            )
+            for side in (1, -1)
+        )
+        fx, fy = max(front_options, key=lambda point: min(1.0, dist(point, avoid_xy)))
+
     front_wp = Waypoint(fx, fy, z_inspect, yaw_to_target((fx, fy), (tx, ty)), "front")
     rear_wp = Waypoint(rx, ry, z_inspect, yaw_to_target((rx, ry), (tx, ty)), "rear")
     return front_wp, rear_wp
+
+
+def build_tower_side_pass(
+    from_xy: tuple[float, float],
+    to_xy: tuple[float, float],
+    tower: dict,
+    clearance: float = 1.5,
+) -> tuple[tuple[float, float], tuple[float, float]]:
+    """Make two waypoints on the same side of the previous tower."""
+    tx, ty = tower["x"], tower["y"]
+    nx, ny = tower["front_normal"]
+    length = hypot(nx, ny)
+    if length <= 1e-6:
+        return from_xy, to_xy
+    sx, sy = -ny / length, nx / length
+
+    def lateral(point):
+        return (point[0] - tx) * sx + (point[1] - ty) * sy
+
+    def shift(point, offset):
+        delta = offset - lateral(point)
+        return clamp_xy(point[0] + delta * sx, point[1] + delta * sy)
+
+    def segment_clearance(start, end):
+        dx, dy = end[0] - start[0], end[1] - start[1]
+        length_sq = dx * dx + dy * dy
+        if length_sq <= 1e-8:
+            return dist(start, (tx, ty))
+        along = clamp(((tx - start[0]) * dx + (ty - start[1]) * dy) / length_sq, 0.0, 1.0)
+        return dist((start[0] + along * dx, start[1] + along * dy), (tx, ty))
+
+    def side_route(side):
+        entry = shift(from_xy, side * clearance)
+        exit_point = shift(to_xy, side * clearance)
+        available = min(
+            segment_clearance(from_xy, entry),
+            segment_clearance(entry, exit_point),
+            segment_clearance(exit_point, to_xy),
+        )
+        route_length = dist(from_xy, entry) + dist(entry, exit_point) + dist(exit_point, to_xy)
+        return -min(clearance, available), route_length, (entry, exit_point)
+
+    return min(side_route(-1), side_route(1), key=lambda option: option[:2])[2]
+
+
+def _square_perimeter_param(x: float, y: float, lo: float, hi: float) -> float:
+    """Map a point near the outer square perimeter to arclength in [0, 4 * (hi - lo))."""
+    span = hi - lo
+    candidates = [
+        (abs(x - lo), clamp(y, lo, hi) - lo),
+        (abs(y - hi), span + (clamp(x, lo, hi) - lo)),
+        (abs(x - hi), 2.0 * span + (hi - clamp(y, lo, hi))),
+        (abs(y - lo), 3.0 * span + (hi - clamp(x, lo, hi))),
+    ]
+    return min(candidates, key=lambda item: item[0])[1]
+
+
+def _square_point_from_param(s: float, lo: float, hi: float) -> tuple[float, float]:
+    span = hi - lo
+    s_mod = s % (4.0 * span)
+    if s_mod < span:
+        return (lo, lo + s_mod)
+    if s_mod < 2.0 * span:
+        return (lo + (s_mod - span), hi)
+    if s_mod < 3.0 * span:
+        return (hi, hi - (s_mod - 2.0 * span))
+    return (hi - (s_mod - 3.0 * span), lo)
+
+
+def build_perimeter_approach_waypoints(
+    from_xy: tuple[float, float],
+    to_xy: tuple[float, float],
+    z_safe: float,
+    lo: float = 0.65,
+    hi: float = 12.75,
+) -> list[Waypoint]:
+    """Follow the outer corridor to the point where the approach should begin."""
+    if dist(from_xy, to_xy) <= 2.6:
+        return []
+
+    edge_candidates = [
+        (lo, clamp(to_xy[1], lo, hi)),
+        (clamp(to_xy[0], lo, hi), hi),
+        (hi, clamp(to_xy[1], lo, hi)),
+        (clamp(to_xy[0], lo, hi), lo),
+    ]
+    entry_xy = min(edge_candidates, key=lambda pt: dist(pt, to_xy))
+
+    span = hi - lo
+    total = 4.0 * span
+    s_start = _square_perimeter_param(from_xy[0], from_xy[1], lo, hi)
+    s_end = _square_perimeter_param(entry_xy[0], entry_xy[1], lo, hi)
+    ds_cw = (s_end - s_start) % total
+    ds_ccw = (s_start - s_end) % total
+
+    points_xy: list[tuple[float, float]] = []
+    if ds_cw <= ds_ccw:
+        for k in range(1, 5):
+            corner_s = (int(s_start // span) + k) * span
+            step = corner_s - s_start
+            if 0.25 < step < ds_cw - 0.25:
+                points_xy.append(_square_point_from_param(corner_s, lo, hi))
+    else:
+        for k in range(0, 4):
+            corner_s = (int(s_start // span) - k) * span
+            step = (s_start - corner_s) % total
+            if 0.25 < step < ds_ccw - 0.25:
+                points_xy.append(_square_point_from_param(corner_s, lo, hi))
+
+    if not points_xy or dist(points_xy[-1], entry_xy) > 0.25:
+        if dist(from_xy, entry_xy) > 0.25:
+            points_xy.append(entry_xy)
+    waypoints: list[Waypoint] = []
+    prev = from_xy
+    for idx, pt in enumerate(points_xy, 1):
+        if dist(prev, pt) <= 0.15:
+            continue
+        yaw = yaw_to_target(prev, pt)
+        waypoints.append(Waypoint(pt[0], pt[1], z_safe, yaw, f"safe_route_{idx}"))
+        prev = pt
+    return waypoints

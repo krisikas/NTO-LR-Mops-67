@@ -22,6 +22,7 @@ LEG_BASE = BASE_HALF - FOOT_SIZE / 2
 CAP_THICKNESS = 0.030
 LEG_TOP = TOP_HALF - CAP_THICKNESS / 2
 CAP_Z = HEIGHT - CAP_THICKNESS / 2
+LEG_FACE_TILT = atan2(LEG_BASE - LEG_TOP, CAP_Z - FOOT_TOP)
 
 # Base color, metalness, roughness. Alpha is always opaque.
 MATERIALS = {
@@ -132,10 +133,16 @@ def build_frame(frame):
         nx, ny = ((first[0] + second[0]) / 2, (first[1] + second[1]) / 2)
         for level, z in enumerate(LEVELS, 1):
             a, b = leg_at(*first, z), leg_at(*second, z)
-            crown = level == len(LEVELS)
-            beam(frame, f"tie_{face}_{level}", a, b,
-                 CAP_THICKNESS if crown else 0.023,
-                 CAP_THICKNESS if crown else 0.024, "steel", solid=True)
+            name = f"tie_{face}_{level}"
+            if z == CAP_Z:
+                # The top ties meet the corner blocks end to end, with no overlapping faces.
+                clear_span = 2 * LEG_TOP - CAP_THICKNESS
+                width = clear_span if a[0] != b[0] else CAP_THICKNESS
+                depth = clear_span if a[1] != b[1] else CAP_THICKNESS
+                box(frame, name, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, z),
+                    (width, depth, CAP_THICKNESS), "steel", solid=True)
+            else:
+                beam(frame, name, a, b, 0.023, 0.024, "steel", solid=True)
 
         for section, (lo, hi) in enumerate(zip(LEVELS, LEVELS[1:]), 1):
             for index, (a, b, inset) in enumerate(
@@ -188,8 +195,12 @@ def build_crossarm(frame, number, side, z):
 
         for end, point in (("top", root), ("bottom", lower_root)):
             x, y, height = point
-            box(frame, f"{prefix}_{end}_gusset", (x + side * 0.010, y + sy * 0.018, height),
-                (0.075, 0.009, 0.064), "plate")
+            roll = sy * LEG_FACE_TILT
+            offset = 0.027
+            center = (x + side * 0.010, y + sy * offset * cos(roll),
+                      height + sy * offset * sin(roll))
+            box(frame, f"{prefix}_{end}_gusset", center,
+                (0.075, 0.012, 0.064), "plate", angles=(roll, 0, 0))
 
     box(frame, f"arm_{number}_end_plate", (tip_x - side * 0.012, 0, z - 0.006),
         (0.024, 0.061, 0.041), "plate", solid=True)

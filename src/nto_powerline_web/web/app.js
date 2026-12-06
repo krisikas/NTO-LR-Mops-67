@@ -17,7 +17,8 @@
   const debugImgEl = document.getElementById("debug-cam-img");
   const camPlaceholderEl = document.getElementById("cam-placeholder");
 
-  let mapConfig = { markers: [], wires: [] };
+  let mapConfig = { markers: [] };
+  let startPending = false;
   let liveState = {
     mission: { status: "idle", phase: "Ожидание", running: false },
     insulators_payload: { frame_id: "aruco_map", insulators: [], towers: [] },
@@ -29,6 +30,12 @@
     black: "#202228",
     brown: "#b55a24",
     red: "#e22b2b",
+  };
+  const INSULATOR_OFFSETS = {
+    1: [0.58, -0.22],
+    2: [-0.58, -0.22],
+    3: [-0.58, 0.22],
+    4: [0.58, 0.22],
   };
 
   // World aruco_map bounds: markers 0..13 plus margins [-0.6, 13.8]
@@ -42,6 +49,39 @@
     const cx = PAD + ((wx - WORLD_MIN) / span) * usable;
     const cy = canvas.height - PAD - ((wy - WORLD_MIN) / span) * usable;
     return [cx, cy];
+  }
+
+  function insulatorOnMap(tower, number) {
+    const [x, y] = INSULATOR_OFFSETS[number] || [0, 0.35];
+    const c = Math.cos(tower.yaw || 0);
+    const s = Math.sin(tower.yaw || 0);
+    return worldToCanvas(tower.x + x * c - y * s, tower.y + x * s + y * c);
+  }
+
+  function drawWires(towers) {
+    // With fewer than three detected towers, their adjacency is ambiguous.
+    if (towers.length !== 3) return;
+    const xs = towers.map((tower) => tower.x);
+    const ys = towers.map((tower) => tower.y);
+    const axis = Math.max(...xs) - Math.min(...xs) >= Math.max(...ys) - Math.min(...ys) ? "x" : "y";
+    towers.sort((a, b) => a[axis] - b[axis]);
+
+    ctx.strokeStyle = "rgba(229, 170, 82, 0.82)";
+    ctx.lineWidth = 2.2;
+    ctx.setLineDash([6, 3]);
+    ctx.beginPath();
+    for (let i = 1; i < towers.length; i += 1) {
+      const from = towers[i - 1];
+      const to = towers[i];
+      for (const { number } of from.items) {
+        if (to.items.some((insulator) => insulator.number === number)) {
+          ctx.moveTo(...insulatorOnMap(from, number));
+          ctx.lineTo(...insulatorOnMap(to, number));
+        }
+      }
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
   }
 
   function drawMap() {
@@ -121,23 +161,6 @@
     ctx.fillText("+X", ox + 30, oy + 4);
     ctx.fillText("+Y", ox - 8, oy - 32);
 
-    // Power line wires from world description
-    for (const wire of mapConfig.wires) {
-      ctx.strokeStyle = "rgba(229, 170, 82, 0.82)";
-      ctx.lineWidth = 2.2;
-      ctx.setLineDash([6, 3]);
-      ctx.beginPath();
-      for (let i = 0; i < wire.segments.length; i += 1) {
-        const seg = wire.segments[i];
-        const [sx, sy] = worldToCanvas(seg.x1, seg.y1);
-        const [ex, ey] = worldToCanvas(seg.x2, seg.y2);
-        if (i === 0) ctx.moveTo(sx, sy);
-        ctx.lineTo(ex, ey);
-      }
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
-
     // Planned / flown route
     if (liveState.route && liveState.route.length > 1) {
       ctx.strokeStyle = "rgba(116, 214, 198, 0.55)";
@@ -173,6 +196,8 @@
         byTower.get(tw.tower_id).yaw = tw.yaw || 0;
       }
     }
+
+    drawWires([...byTower.values()]);
 
     // Render discovered towers + 4 insulators with number, color & state
     for (const [towerId, info] of byTower.entries()) {
@@ -211,23 +236,13 @@
       ctx.font = "bold 11px Georgia, serif";
       ctx.fillText(`${towerId} (${info.x.toFixed(2)}, ${info.y.toFixed(2)})`, tx - 44, ty - 24);
 
-      // Position insulators 1..4 rotated by tower yaw in world meters (upper vs lower separated slightly along local Y)
-      const localOffsetsM = {
-        1: [0.58, -0.22],
-        2: [-0.58, -0.22],
-        3: [-0.58, 0.22],
-        4: [0.58, 0.22],
-      };
       const SHORT_STATE = {
         "Исправен": "Исп",
         "Износ": "Изн",
         "Дефект": "Деф",
       };
       for (const rec of info.items.sort((a, b) => a.number - b.number)) {
-        const [lx, ly] = localOffsetsM[rec.number] || [0, 0.35];
-        const wx = info.x + lx * cosY - ly * sinY;
-        const wy = info.y + lx * sinY + ly * cosY;
-        const [ix, iy] = worldToCanvas(wx, wy);
+        const [ix, iy] = insulatorOnMap(info, rec.number);
 
         ctx.fillStyle = COLOR_HEX[rec.color] || "#777";
         ctx.strokeStyle = "#f8e59b";
@@ -298,8 +313,7 @@
     towersCountEl.textContent = `${towerCount} / 3`;
     insulatorsCountEl.textContent = `${records.length} / 12`;
 
-    // Start button must be disabled while mission is running
-    btnStart.disabled = Boolean(mission.running);
+    btnStart.disabled = startPending || Boolean(mission.running) || mission.can_start === false;
 
     if (!records.length) {
       tbodyEl.innerHTML = '<tr><td colspan="5" class="empty-row">Пока нет записей в топике /insulators</td></tr>';
@@ -335,7 +349,16 @@
     }
   }
 
-  btnStart.addEventListener("click", () => sendCommand("/api/command/start", "Старт"));
+  btnStart.addEventListener("click", async () => {
+    startPending = true;
+    btnStart.disabled = true;
+    try {
+      await sendCommand("/api/command/start", "Старт");
+    } finally {
+      startPending = false;
+      renderRegistry();
+    }
+  });
   btnStop.addEventListener("click", () => sendCommand("/api/command/stop", "Стоп"));
   btnKill.addEventListener("click", () => sendCommand("/api/command/kill", "Kill Switch"));
 

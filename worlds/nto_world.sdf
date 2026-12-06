@@ -119,27 +119,27 @@
     <include>
       <uri>model://nto_tower_01</uri>
       <name>tower_01</name>
-      <pose>-2.9401523 -6.0719001 0.005 0 0 1.3088335</pose>
+      <pose>-3.3765633 -10.297489 0.005 0 0 -2.0218548</pose>
     </include>
     <include>
       <uri>model://nto_tower_02</uri>
       <name>tower_02</name>
-      <pose>-6.8518404 -5.385455 0.005 0 0 1.3088335</pose>
+      <pose>-6.5436602 -9.1381876 0.005 0 0 -2.0218548</pose>
     </include>
     <include>
       <uri>model://nto_tower_03</uri>
       <name>tower_03</name>
-      <pose>-9.0202788 -4.4416702 0.005 0 0 1.3088335</pose>
+      <pose>-8.8207852 -7.6605191 0.005 0 0 -2.0218548</pose>
     </include>
     <model name="wire_span_1_1">
       <static>true</static>
       <link name="wire">
         <visual name="seg_1">
-          <pose>-4.7406102 -5.1491474 0.99 0 -0 2.9678758</pose>
+          <pose>-5.2216628 -10.25783 0.99 0 -0 2.7906957</pose>
           <cast_shadows>false</cast_shadows>
           <geometry>
             <box>
-              <size>3.975462 0.008 0.008</size>
+              <size>3.3766075 0.008 0.008</size>
             </box>
           </geometry>
           <material>
@@ -154,11 +154,11 @@
       <static>true</static>
       <link name="wire">
         <visual name="seg_1">
-          <pose>-5.0513824 -6.3082077 0.99 0 -0 2.9678758</pose>
+          <pose>-4.6985608 -9.1778464 0.99 0 -0 2.7906957</pose>
           <cast_shadows>false</cast_shadows>
           <geometry>
             <box>
-              <size>3.975462 0.008 0.008</size>
+              <size>3.3766075 0.008 0.008</size>
             </box>
           </geometry>
           <material>
@@ -173,11 +173,11 @@
       <static>true</static>
       <link name="wire">
         <visual name="seg_1">
-          <pose>-5.0513824 -6.3082077 0.69 0 -0 2.9678758</pose>
+          <pose>-4.6985608 -9.1778464 0.69 0 -0 2.7906957</pose>
           <cast_shadows>false</cast_shadows>
           <geometry>
             <box>
-              <size>3.975462 0.008 0.008</size>
+              <size>3.3766075 0.008 0.008</size>
             </box>
           </geometry>
           <material>
@@ -192,11 +192,11 @@
       <static>true</static>
       <link name="wire">
         <visual name="seg_1">
-          <pose>-4.7406102 -5.1491474 0.69 0 -0 2.9678758</pose>
+          <pose>-5.2216628 -10.25783 0.69 0 -0 2.7906957</pose>
           <cast_shadows>false</cast_shadows>
           <geometry>
             <box>
-              <size>3.975462 0.008 0.008</size>
+              <size>3.3766075 0.008 0.008</size>
             </box>
           </geometry>
           <material>
@@ -211,11 +211,11 @@
       <static>true</static>
       <link name="wire">
         <visual name="seg_1">
-          <pose>-7.7806735 -4.3340325 0.99 0 -0 2.7310832</pose>
+          <pose>-7.9437737 -8.9393451 0.99 0 -0 2.5659781</pose>
           <cast_shadows>false</cast_shadows>
           <geometry>
             <box>
-              <size>2.3689218 0.008 0.008</size>
+              <size>2.7185538 0.008 0.008</size>
             </box>
           </geometry>
           <material>
@@ -230,11 +230,11 @@
       <static>true</static>
       <link name="wire">
         <visual name="seg_1">
-          <pose>-8.0914457 -5.4930927 0.99 0 -0 2.7310832</pose>
+          <pose>-7.4206717 -7.8593616 0.99 0 -0 2.5659781</pose>
           <cast_shadows>false</cast_shadows>
           <geometry>
             <box>
-              <size>2.3689218 0.008 0.008</size>
+              <size>2.7185538 0.008 0.008</size>
             </box>
           </geometry>
           <material>
@@ -249,11 +249,11 @@
       <static>true</static>
       <link name="wire">
         <visual name="seg_1">
-          <pose>-8.0914457 -5.4930927 0.69 0 -0 2.7310832</pose>
+          <pose>-7.4206717 -7.8593616 0.69 0 -0 2.5659781</pose>
           <cast_shadows>false</cast_shadows>
           <geometry>
             <box>
-              <size>2.3689218 0.008 0.008</size>
+              <size>2.7185538 0.008 0.008</size>
             </box>
           </geometry>
           <material>
@@ -268,11 +268,11 @@
       <static>true</static>
       <link name="wire">
         <visual name="seg_1">
-          <pose>-7.7806735 -4.3340325 0.69 0 -0 2.7310832</pose>
+          <pose>-7.9437737 -8.9393451 0.69 0 -0 2.5659781</pose>
           <cast_shadows>false</cast_shadows>
           <geometry>
             <box>
-              <size>2.3689218 0.008 0.008</size>
+              <size>2.7185538 0.008 0.008</size>
             </box>
           </geometry>
           <material>

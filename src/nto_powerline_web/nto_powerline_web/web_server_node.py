@@ -21,7 +21,7 @@ from sensor_msgs.msg import Image
 from std_msgs.msg import String
 from std_srvs.srv import Trigger
 
-from .world_parser import load_aruco_markers, load_wires_from_world
+from .world_parser import load_aruco_markers
 
 
 LATCHED_QOS = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
@@ -40,22 +40,16 @@ class WebServerNode(Node):
         self.declare_parameter("host", "0.0.0.0")
         self.declare_parameter("port", 8080)
         self.declare_parameter("aruco_yaml_path", "config/nto_aruco.yaml")
-        self.declare_parameter("world_sdf_path", "worlds/nto_world.sdf")
 
         self.host = str(self.get_parameter("host").value)
         self.port = int(self.get_parameter("port").value)
         aruco_path = Path(str(self.get_parameter("aruco_yaml_path").value))
-        world_path = Path(str(self.get_parameter("world_sdf_path").value))
 
         self.web_dir = Path(get_package_share_directory("nto_powerline_web")) / "web"
         self.map_config = {
             "markers": load_aruco_markers(aruco_path),
-            "wires": load_wires_from_world(world_path),
         }
-        self.get_logger().info(
-            f"[WEB] Загружена карта: маркеров={len(self.map_config['markers'])}, "
-            f"проводов={len(self.map_config['wires'])} из {world_path}"
-        )
+        self.get_logger().info(f"[WEB] Загружена карта ArUco: маркеров={len(self.map_config['markers'])}")
 
         self._lock = threading.Lock()
         self._shutdown_event = threading.Event()
@@ -72,13 +66,11 @@ class WebServerNode(Node):
                 "message": "Панель готова",
             },
             "insulators_payload": {"frame_id": "aruco_map", "insulators": [], "towers": []},
-            "towers_detected": {"frame_id": "aruco_map", "towers": []},
             "drone_pose": None,
             "route": [],
         }
 
         self.create_subscription(String, "/insulators", self._on_insulators, LATCHED_QOS)
-        self.create_subscription(String, "/nto/towers_detected", self._on_towers, LATCHED_QOS)
         self.create_subscription(String, "/nto/mission/state", self._on_mission_state, LATCHED_QOS)
         self.create_subscription(NavPath, "/nto/mission/route", self._on_route, LATCHED_QOS)
         self.create_subscription(
@@ -104,14 +96,6 @@ class WebServerNode(Node):
             data = json.loads(msg.data)
             with self._lock:
                 self._state["insulators_payload"] = data
-        except json.JSONDecodeError:
-            pass
-
-    def _on_towers(self, msg: String):
-        try:
-            data = json.loads(msg.data)
-            with self._lock:
-                self._state["towers_detected"] = data
         except json.JSONDecodeError:
             pass
 

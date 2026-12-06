@@ -26,6 +26,11 @@ INSULATORS = np.array([
     [0.60, 0.0, 0.768],
 ], dtype=np.float64)
 
+# In the plate's PnP frame, +Y is up and +Z points out of the blue face.
+INSULATORS_FROM_PLATE = np.column_stack((
+    INSULATORS[:, 0], INSULATORS[:, 2] - PLATE_HEIGHT, -INSULATORS[:, 1] - PLATE_OFFSET,
+))
+
 STATES = {
     "black": "Исправен",
     "brown": "Износ",
@@ -60,6 +65,8 @@ class PlateDetection:
     reprojection_px: float
     corners: np.ndarray
     score: float
+    rotation_cam: np.ndarray
+    translation_cam: np.ndarray
 
 
 @dataclass
@@ -165,13 +172,17 @@ def find_towers(
         for start in range(4):
             points = np.ascontiguousarray(np.roll(polygon, -start, axis=0))
             count, rotations, translations, errors = cv2.solvePnPGeneric(
-                PLATE_CORNERS, points, intrinsics, distortion, flags=cv2.SOLVEPNP_IPPE_SQUARE
+                PLATE_CORNERS, points, intrinsics, distortion, flags=cv2.SOLVEPNP_ITERATIVE
             )
             if not count:
                 continue
             for rot_vec, trans_vec, error in zip(rotations, translations, errors):
                 translation = trans_vec.ravel()
-                if translation[2] <= 0.4 or not np.all(np.isfinite(translation)):
+                reproj = float(error[0])
+                if (
+                    translation[2] <= 0.4 or not np.all(np.isfinite(translation))
+                    or not np.all(np.isfinite(rot_vec)) or not np.isfinite(reproj)
+                ):
                     continue
                 distance = float(np.linalg.norm(translation))
                 if distance > max_distance:
@@ -189,7 +200,6 @@ def find_towers(
                 if horiz_norm < 1e-4:
                     continue
                 horizontal = normal[:2] / horiz_norm
-                reproj = float(error[0])
                 if reproj > 3.0 or distance > 7.8:
                     continue
                 score = reproj + 6.0 * abs(float(normal[2])) + 9.0 * height_error
@@ -203,6 +213,8 @@ def find_towers(
                         reprojection_px=reproj,
                         corners=points,
                         score=score,
+                        rotation_cam=rot_vec,
+                        translation_cam=translation,
                     )
         if best_for_poly is not None:
             detections.append(best_for_poly)
@@ -370,19 +382,26 @@ class MultiTowerTracker:
         if len(self._tracks) > 1:
             self._merge_close_tracks()
 
+        plates_by_track: dict[int, PlateDetection] = {}
+        for det in sorted(detections, key=lambda item: item.score):
+            track = self._match_track(det.pose)
+            if track is not None:
+                plates_by_track.setdefault(track.track_idx, det)
+
         # Score insulators on confirmed towers sorted nearest-first.
         gates: list[ColorGate] = []
         view_labels: dict[str, tuple[str, float]] = {}
         confirmed_with_dist = []
         for track in self.confirmed_tracks:
-            pose = track.estimate_pose()
+            plate = plates_by_track.get(track.track_idx)
+            pose = plate.pose if plate is not None else track.estimate_pose()
             if pose is None:
                 continue
             dist_xy = hypot(float(camera_position[0]) - pose.x, float(camera_position[1]) - pose.y)
-            confirmed_with_dist.append((dist_xy, track, pose))
+            confirmed_with_dist.append((dist_xy, track, pose, plate))
         confirmed_with_dist.sort(key=lambda item: item[0])
 
-        for dist_xy, track, pose in confirmed_with_dist:
+        for dist_xy, track, pose, plate in confirmed_with_dist:
             if self.require_inspect_gate and track.tower_id != self.active_target:
                 continue
             if dist_xy < 0.55 or dist_xy > self.max_insulator_distance:
@@ -399,17 +418,24 @@ class MultiTowerTracker:
                 continue
             view_labels[track.tower_id] = (view_kind, dist_xy)
 
-            rot = z_rotation(pose.yaw)
-            center = np.array([pose.x, pose.y, 0.0], dtype=np.float64)
-            tower_to_cam = camera_rotation.T @ rot
-            origin = camera_rotation.T @ (center - camera_position)
-            centers_cam = INSULATORS @ tower_to_cam.T + origin
+            if plate is not None:
+                points = INSULATORS_FROM_PLATE
+                rvec, origin = plate.rotation_cam, plate.translation_cam
+                rotation = cv2.Rodrigues(rvec)[0]
+            elif view_kind == "rear":
+                points = INSULATORS
+                rotation = camera_rotation.T @ z_rotation(pose.yaw)
+                rvec = cv2.Rodrigues(rotation)[0]
+                center = np.array([pose.x, pose.y, 0.0], dtype=np.float64)
+                origin = camera_rotation.T @ (center - camera_position)
+            else:
+                # Without the plate, an old map pose can put the front gates on the lattice.
+                continue
+            centers_cam = points @ rotation.T + origin
             if np.any(centers_cam[:, 2] <= 0.4):
                 continue
 
-            pixels, _ = cv2.projectPoints(
-                INSULATORS, cv2.Rodrigues(tower_to_cam)[0], origin, intrinsics, distortion
-            )
+            pixels, _ = cv2.projectPoints(points, rvec, origin, intrinsics, distortion)
             weight = 1.0 / max(1.0, dist_xy ** 4)
             scored_any = False
             for number, (pixel, cam_pt) in enumerate(zip(pixels[:, 0], centers_cam), 1):

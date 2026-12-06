@@ -10,6 +10,8 @@ from nto_powerline_vision.vision_core import (
     PLATE_HEIGHT,
     PLATE_OFFSET,
     MultiTowerTracker,
+    TowerPose,
+    TowerTrack,
     z_rotation,
 )
 
@@ -88,9 +90,10 @@ def test_multi_tower_detection_and_front_rear_consistency():
 
     t1_rear_pos = np.array([4.0 - 2.0 * sin(0.3), 5.0 + 2.0 * cos(0.3), 1.2])
     t1_rear_yaw = 0.3 - pi / 2
-    for _ in range(3):
+    for _ in range(5):
         bgr, cam_rot, d_vec = _render_synthetic_frame(towers, t1_rear_pos, t1_rear_yaw, intrinsics)
         tracker.observe(bgr, intrinsics, d_vec, cam_rot, t1_rear_pos)
+    assert tracker.confirmed_tracks[0].view_colors("rear") == dict(enumerate(towers[0][3], start=1))
 
     # Observe tower 2 from front.
     t2_front_pos = np.array([7.5 + 2.0 * sin(0.3), 6.2 - 2.0 * cos(0.3), 1.2])
@@ -115,7 +118,6 @@ def test_multi_tower_detection_and_front_rear_consistency():
 
 def test_max_towers_cap_refines_existing_instead_of_adding_fourth():
     tracker = MultiTowerTracker(cluster_radius_m=1.15, confirm_samples=1, max_towers=3)
-    from nto_powerline_vision.vision_core import TowerPose, TowerTrack
 
     for i, (x, y) in enumerate(((3.0, 6.0), (6.0, 6.0), (9.0, 6.0)), 1):
         tr = TowerTrack(track_idx=i, tower_id=f"tower_{i:02d}")
@@ -129,3 +131,28 @@ def test_max_towers_cap_refines_existing_instead_of_adding_fourth():
         key=lambda t: ((6.8 - t.estimate_pose().x) ** 2 + (6.0 - t.estimate_pose().y) ** 2),
     )
     assert nearest.tower_id == "tower_02"
+
+
+def test_front_gates_use_current_plate_when_mapped_tower_is_too_far():
+    intrinsics = np.array([[520.0, 0.0, 320.0], [0.0, 520.0, 240.0], [0.0, 0.0, 1.0]])
+    colors = ("red", "black", "brown", "red")
+    camera = np.array([4.0, 3.8, 0.92])
+    accurate = TowerPose(4.0, 5.0, 0.0)
+    stale = TowerPose(4.0, 5.32, 0.0)
+    tracker = MultiTowerTracker(require_inspect_gate=True)
+    track = TowerTrack(track_idx=1, tower_id="tower_01", samples=[(stale, 2.0)] * 10)
+    tracker._tracks.append(track)
+    tracker.set_inspect_target(track.tower_id)
+
+    frame, rotation, distortion = _render_synthetic_frame(
+        [(accurate.x, accurate.y, accurate.yaw, colors)], camera, pi / 2, intrinsics
+    )
+    for _ in range(3):
+        tracker.observe(frame, intrinsics, distortion, rotation, camera)
+
+    assert track.estimate_pose() == stale
+    assert track.view_colors("front") == dict(enumerate(colors, start=1))
+    records = tracker.build_insulators_payload()["insulators"]
+    assert [(row["tower_id"], row["number"], row["color"]) for row in records] == [
+        ("tower_01", number, color) for number, color in enumerate(colors, start=1)
+    ]
