@@ -2,6 +2,20 @@
 set -e
 
 scripts_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+foxglove=false
+launch_args=()
+for arg in "$@"; do
+    case "$arg" in
+        --foxglove) foxglove=true ;;
+        -h|--help)
+            echo "Использование: bash scripts/run-simulation.sh [--foxglove] [параметр:=значение ...]"
+            exit 0
+            ;;
+        *) launch_args+=("$arg") ;;
+    esac
+done
+set -- "${launch_args[@]}"
+
 source "$scripts_dir/source-clover2.sh"
 export FASTDDS_BUILTIN_TRANSPORTS="${FASTDDS_BUILTIN_TRANSPORTS:-UDPv4}"
 
@@ -20,7 +34,10 @@ done
 if (( ${#world_args[@]} )); then
     project_dir="$(dirname -- "$scripts_dir")"
     gz_share="$(ros2 pkg prefix --share clover2_gz_sim)"
-    install -m 644 "$scripts_dir/../worlds/nto_world.sdf" "$gz_share/worlds/nto_world.sdf"
+    if [[ ! "$gz_share/worlds/nto_world.sdf" -ef "$project_dir/worlds/nto_world.sdf" ]]; then
+        echo "Мир ЛЭП не подключён к Clover2. Выполните bash scripts/setup_simulator.sh перед запуском." >&2
+        exit 1
+    fi
     export GZ_SIM_RESOURCE_PATH="$project_dir/models${GZ_SIM_RESOURCE_PATH:+:$GZ_SIM_RESOURCE_PATH}"
 
     params_file="$(ros2 pkg prefix --share clover2_sim)/params/klever5.yaml"
@@ -68,5 +85,7 @@ PY
     set -- "params_file:=$params_file" "${launch_args[@]}"
 fi
 
-bash "$scripts_dir/start-foxglove-bridge.sh"
+if "$foxglove" && ! bash "$scripts_dir/start-foxglove-bridge.sh"; then
+    echo "Gazebo запускается без Foxglove Bridge." >&2
+fi
 exec ros2 launch clover2_sim gz_simple.launch.py enable_front_camera:=true "${world_args[@]}" "$@"

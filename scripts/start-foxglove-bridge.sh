@@ -22,8 +22,8 @@ fi
 source /opt/ros/jazzy/setup.bash
 
 if ! ros2 pkg prefix foxglove_bridge >/dev/null 2>&1; then
-    sudo apt-get update
-    sudo apt-get install -y --no-install-recommends ros-jazzy-foxglove-bridge
+    echo "Для Foxglove Bridge установите ros-jazzy-foxglove-bridge в Ubuntu." >&2
+    exit 1
 fi
 
 state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/clover2"
