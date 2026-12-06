@@ -19,6 +19,7 @@
 
   let mapConfig = { markers: [] };
   let startPending = false;
+  let haltPending = false;
   let liveState = {
     mission: { status: "idle", phase: "Ожидание", running: false },
     insulators_payload: { frame_id: "aruco_map", insulators: [], towers: [] },
@@ -313,7 +314,10 @@
     towersCountEl.textContent = `${towerCount} / 3`;
     insulatorsCountEl.textContent = `${records.length} / 12`;
 
-    btnStart.disabled = startPending || Boolean(mission.running) || mission.can_start === false;
+    const controlsLocked = haltPending || Boolean(mission.controls_locked);
+    btnStart.disabled = controlsLocked || startPending || Boolean(mission.running) || mission.can_start === false;
+    btnStop.disabled = controlsLocked;
+    btnKill.disabled = controlsLocked;
 
     if (!records.length) {
       tbodyEl.innerHTML = '<tr><td colspan="5" class="empty-row">Пока нет записей в топике /insulators</td></tr>';
@@ -344,8 +348,10 @@
       const resp = await fetch(endpoint, { method: "POST" });
       const data = await resp.json();
       feedbackEl.textContent = `${label}: ${data.message}`;
+      return data.success === true;
     } catch (err) {
       feedbackEl.textContent = `Ошибка команды «${label}»: ${err}`;
+      return false;
     }
   }
 
@@ -359,8 +365,19 @@
       renderRegistry();
     }
   });
-  btnStop.addEventListener("click", () => sendCommand("/api/command/stop", "Стоп"));
-  btnKill.addEventListener("click", () => sendCommand("/api/command/kill", "Kill Switch"));
+  async function haltMission(endpoint, label) {
+    haltPending = true;
+    renderRegistry();
+    try {
+      if (await sendCommand(endpoint, label)) liveState.mission.controls_locked = true;
+    } finally {
+      haltPending = false;
+      renderRegistry();
+    }
+  }
+
+  btnStop.addEventListener("click", () => haltMission("/api/command/stop", "Стоп"));
+  btnKill.addEventListener("click", () => haltMission("/api/command/kill", "Kill Switch"));
 
   async function init() {
     try {

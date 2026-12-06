@@ -194,7 +194,9 @@ class MissionManager:
                 self._status["elapsed_s"] = round(monotonic() - self._flight_start_monotonic, 1)
             else:
                 self._status["elapsed_s"] = round(self._flight_elapsed_s, 1)
-            payload = json.dumps(self._status, ensure_ascii=False)
+            payload = json.dumps(
+                {**self._status, "controls_locked": self._start_locked}, ensure_ascii=False
+            )
             text = f"[{self._status['status'].upper()}] {self._status['phase']} — {self._status['message']}"
         self.state_pub.publish(String(data=payload))
         self.status_text_pub.publish(String(data=text))
@@ -246,11 +248,10 @@ class MissionManager:
             self._start_locked = True
             self._status["can_start"] = False
         self._stop_event.set()
+        self._publish_state()
         self._cancel_active_task()
         if not self._status["running"]:
             threading.Thread(target=self._safe_land_only, daemon=True).start()
-        else:
-            self._publish_state()
         res.success = True
         res.message = "Stopping mission and landing"
         return res
@@ -262,6 +263,7 @@ class MissionManager:
             self._status["can_start"] = False
         self._kill_event.set()
         self._stop_event.set()
+        self._publish_state()
         self._cancel_active_task()
         self._force_disarm()
         self._set_state("killed", "Kill Switch", False, "Экстренное прерывание и дизарм выполнены")
