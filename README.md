@@ -13,11 +13,14 @@
 ```bash
 cd ~
 git clone https://github.com/krisikas/NTO-LR-Mops-67.git
+```
+
+Настройка расширяет поле ArUco до 196 маркеров, генерирует базовую модель опоры и подключает `worlds/nto_world.sdf` к Clover2 через символическую ссылку.
+```bash
 cd ~/NTO-LR-Mops-67
 bash scripts/setup_simulator.sh
 ```
 
-Настройка расширяет поле ArUco до 196 маркеров, генерирует базовую модель опоры и подключает `worlds/nto_world.sdf` к Clover2 через символическую ссылку.
 
 ## 3. Сгенерируйте мир ЛЭП
 
@@ -39,13 +42,16 @@ bash scripts/run-all.sh
 
 ## 5. Запустите полёт
 
-Дождитесь сообщения `Ready for takeoff!` в терминале. Откройте [веб-панель](http://127.0.0.1:8080/) внутри гостевой Ubuntu и нажмите **«Старт»**. Кнопка **«Стоп»** запрашивает посадку, а **«Kill Switch»** — аварийный дизарм.
+Дождитесь сообщения `Ready for takeoff!` в терминале. Откройте http://127.0.0.1:8080/ внутри гостевой Ubuntu и нажмите **«Старт»**. Кнопка **«Стоп»** запрашивает посадку, а **«Kill Switch»** — аварийный дизарм.
 
 Чтобы увидеть сообщения топика `/insulators`, выполните в отдельном терминале:
-
 ```bash
 cd ~/NTO-LR-Mops-67
 source scripts/source-clover2.sh
+```
+
+Активируйте окружуние, после чего:
+```bash
 ros2 topic echo /insulators --qos-durability transient_local
 ```
 
